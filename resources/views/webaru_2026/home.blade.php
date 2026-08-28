@@ -20,10 +20,10 @@
         ];
 
         $quickServices = [
-            ['label' => 'สมัครเรียน', 'subtitle' => 'Admission', 'url' => '#admission'],
-            ['label' => 'ระบบนักศึกษา', 'subtitle' => 'Student', 'url' => '#services'],
-            ['label' => 'E-Service', 'subtitle' => 'Online', 'url' => '#services'],
-            ['label' => 'ติดต่อสอบถาม', 'subtitle' => 'Contact', 'url' => '#contact'],
+            ['label' => 'สำหรับนักศึกษา', 'subtitle' => 'Admission', 'url' => '#admission'],
+            ['label' => 'สำหรับบุคลากรสายวิชาการ', 'subtitle' => 'Student', 'url' => '#services'],
+            ['label' => 'สำหรับบุคลากรสายสนับสนุน', 'subtitle' => 'Online', 'url' => '#services'],
+            ['label' => 'ศิษย์เก่าและผู้สำเร็จการศึกษา', 'subtitle' => 'Contact', 'url' => '#contact'],
         ];
 
         $aruNews = [
@@ -276,14 +276,49 @@
             ['number' => '200+', 'label' => 'เครือข่ายความร่วมมือ'],
         ];
 
-        $services = [
-            ['title' => 'ระบบนักศึกษา', 'en' => 'Student'],
-            ['title' => 'ระบบอาจารย์', 'en' => 'Faculty'],
-            ['title' => 'ระบบบุคลากร', 'en' => 'Staff'],
-            ['title' => 'คลังความรู้', 'en' => 'ARU KM'],
-            ['title' => 'ห้องสมุดออนไลน์', 'en' => 'Library'],
-            ['title' => 'E-Service', 'en' => 'Online Service'],
+        $yourVoiceItems = [
+            ['title' => 'ถามตอบข้อสงสัย', 'en' => 'Suggestions'],
+            ['title' => 'แจ้งเรื่องร้องเรียน', 'en' => 'Complaints'],
+            ['title' => 'ร้องเรียนการทุจริตและประพฤติมิชอบ', 'en' => 'Corruption Report'],
+            ['title' => 'ศูนย์ร้องเรียน ป.ป.ช', 'en' => 'Service Report'],
+            ['title' => 'ศูนย์ร้องเรียน ป.ป.ท', 'en' => 'Message to President'],
+            ['title' => 'ส่งข้อความถึงอธิการบดี', 'en' => 'Satisfaction Survey'],
         ];
+
+        $aruTubeFeatured = [
+            'video_id' => '2qlrjaGQqyY',
+            'title' => 'วีดิทัศน์แนะนำมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา 2569',
+            'excerpt' =>
+                'ทำความรู้จักมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา มหาวิทยาลัยแห่งเมืองมรดกโลก และบทบาทของมหาวิทยาลัยเพื่อการพัฒนาท้องถิ่นอย่างยั่งยืน',
+            'published_at' => '12 มิ.ย. 2569',
+            'duration' => '5:48',
+            'thumbnail_url' => 'https://i.ytimg.com/vi/2qlrjaGQqyY/maxresdefault.jpg',
+        ];
+
+        $aruTubeLatest = [
+            [
+                'video_id' => '3nLxnGDIb88',
+                'title' => 'การพัฒนาการคิดเชิงจริยธรรมและการแยกแยะผลประโยชน์ทับซ้อนเพื่อเสริมสร้างธรรมาภิบาลองค์กร',
+                'published_at' => '11 พ.ค. 2569',
+                'duration' => '4:27:04',
+                'thumbnail_url' => 'https://i.ytimg.com/vi/3nLxnGDIb88/maxresdefault.jpg',
+            ],
+            [
+                'video_id' => 'ylFuHaxHIs8',
+                'title' => 'ระบำอัคราภิรักษ์ - ไทยพระราชนิยม',
+                'published_at' => '29 ม.ค. 2569',
+                'duration' => '12:35',
+                'thumbnail_url' => 'https://i.ytimg.com/vi/ylFuHaxHIs8/maxresdefault.jpg',
+            ],
+            [
+                'video_id' => 'kTv_NtUL0qg',
+                'title' => 'ระบำเทิดพระเกียรติและถวายความอาลัย ชุด “ระบำอัคราภิรักษ”',
+                'published_at' => '29 ม.ค. 2569',
+                'duration' => '15:44',
+                'thumbnail_url' => 'https://i.ytimg.com/vi/kTv_NtUL0qg/maxresdefault.jpg',
+            ],
+        ];
+
     @endphp
 
     @include('webaru_2026.sections.carousel', [
@@ -291,12 +326,13 @@
         'quickServices' => $quickServices,
         'interval' => 6000,
     ])
+
     {{-- =========================================================
         ANNOUNCEMENT
     ========================================================== --}}
-    <section class="bg-white py-4 lg:py-5">
+    <section class="border-b border-aru-border/40 bg-white py-5 sm:py-6">
         <div class="webaru-container">
-            <div
+            {{-- <div
                 class="flex min-h-16 items-center gap-4 rounded-2xl bg-gradient-to-r from-[#8E1420] via-aru-primary to-[#B21B2B] px-4 text-white shadow-[0_12px_30px_rgba(142,20,32,0.18)] sm:px-5 lg:px-6">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-lg"
                     aria-hidden="true">📢</span>
@@ -310,9 +346,20 @@
                     class="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold transition hover:bg-white/10 sm:text-sm">
                     ดูทั้งหมด <span aria-hidden="true">→</span>
                 </a>
-            </div>
+            </div> --}}
         </div>
     </section>
+
+
+    {{-- =========================================================
+        ADMISSION
+    ========================================================== --}}
+    @include('webaru_2026.sections.admission')
+
+    {{-- =========================================================
+        YOUR VOICE
+    ========================================================== --}}
+    @include('webaru_2026.sections.yourvoice')
 
     {{-- =========================================================
         ARUNEWS
@@ -321,14 +368,6 @@
         'items' => $aruNews,
         'allUrl' => '#',
         'lineQrUrl' => asset('images/webaru_2026/arunews/line-qr.png'),
-    ])
-
-    {{-- =========================================================
-        ARU PHOTO GALLERY
-    ========================================================== --}}
-    @include('webaru_2026.sections.photogallery', [
-        'items' => $photoGallery,
-        'allUrl' => '#',
     ])
 
     {{-- =========================================================
@@ -341,11 +380,31 @@
     ])
 
     {{-- =========================================================
+        ARU TUBE CHANNEL
+    ========================================================== --}}
+    @include('webaru_2026.sections.arutube-channel', [
+        'featuredVideo' => $aruTubeFeatured,
+        'latestVideos' => $aruTubeLatest,
+        'channelHandle' => 'https://www.youtube.com/@ARU-Official-Channel',
+    ])
+
+
+
+    {{-- =========================================================
+        ARU PHOTO GALLERY
+    ========================================================== --}}
+    @include('webaru_2026.sections.photogallery', [
+        'items' => $photoGallery,
+        'allUrl' => '#',
+    ])
+
+
+    {{-- =========================================================
         FACULTIES
     ========================================================== --}}
-    <section id="faculties" class="border-y border-aru-border/50 bg-aru-surface py-12 lg:py-16">
+    <section id="faculties" class="border-y border-aru-border/50 bg-white py-14 sm:py-16 lg:py-20">
         <div class="webaru-container">
-            <div class="mb-8 flex items-end justify-between gap-5">
+            <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-12">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-aru-primary">Academic Units</p>
                     <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">คณะและหน่วยงาน</h2>
@@ -354,10 +413,10 @@
                     →</a>
             </div>
 
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
                 @foreach ($faculties as $faculty)
                     <a href="#"
-                        class="group relative min-h-[190px] overflow-hidden rounded-[22px] border border-aru-border/70 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-aru-primary/30 hover:shadow-xl hover:shadow-black/5">
+                        class="group relative min-h-[190px] overflow-hidden rounded-[24px] border border-aru-border/60 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-aru-primary/30 hover:shadow-xl hover:shadow-black/5">
                         <span
                             class="absolute -right-2 -top-5 text-[72px] font-black leading-none text-aru-primary/[0.045] transition group-hover:text-aru-primary/[0.08]">{{ $faculty['no'] }}</span>
 
@@ -375,92 +434,14 @@
         </div>
     </section>
 
-    {{-- =========================================================
-        ADMISSION
-    ========================================================== --}}
-    <section id="admission" class="bg-white pb-4 pt-4 lg:pb-6 lg:pt-6">
-        <div class="webaru-container">
-            <div
-                class="relative overflow-hidden rounded-[28px] bg-gradient-to-r from-[#74111B] via-[#A51624] to-[#C42533] text-white shadow-[0_24px_65px_rgba(122,16,28,0.18)] lg:rounded-[32px]">
-                <div class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-aru-gold/30 blur-3xl">
-                </div>
-
-                <div class="relative grid lg:grid-cols-[0.85fr_1fr_0.95fr]">
-                    <div class="relative min-h-[300px] overflow-hidden lg:min-h-[430px]">
-                        <img src="{{ asset('images/webaru_2026/admission/admission-students.jpg') }}" alt="สมัครเรียน ARU"
-                            loading="lazy" class="absolute inset-0 h-full w-full object-cover">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-[#74111B]/65 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#74111B]/80">
-                        </div>
-                    </div>
-
-                    <div class="relative flex items-center px-6 py-10 sm:px-8 lg:px-10 lg:py-12">
-                        <div>
-                            <span
-                                class="inline-flex rounded-full border border-aru-gold/30 bg-aru-gold/15 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-aru-gold">Admission
-                                2569</span>
-                            <h2 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">
-                                เปิดรับสมัครนักศึกษา<br>ประจำปีการศึกษา 2569
-                            </h2>
-
-                            <ul class="mt-6 space-y-3 text-sm text-white/85">
-                                <li class="flex gap-3"><span class="text-aru-gold">✓</span><span>ระดับปริญญาตรี ภาคปกติ /
-                                        ภาคพิเศษ</span></li>
-                                <li class="flex gap-3"><span class="text-aru-gold">✓</span><span>ระดับบัณฑิตศึกษา</span>
-                                </li>
-                                <li class="flex gap-3"><span class="text-aru-gold">✓</span><span>นักศึกษาแบบ
-                                        Portfolio</span></li>
-                            </ul>
-
-                            <div class="mt-7 flex flex-wrap gap-3">
-                                <a href="https://www.aru.ac.th/enroll_aru/" target="_blank" rel="noopener noreferrer"
-                                    class="inline-flex items-center rounded-xl bg-aru-gold px-5 py-3 text-sm font-bold text-aru-text shadow-lg shadow-black/10 transition hover:-translate-y-0.5">
-                                    สมัครเรียนออนไลน์
-                                </a>
-                                <a href="#"
-                                    class="inline-flex items-center rounded-xl border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold transition hover:bg-white hover:text-aru-primary">
-                                    รายละเอียดการรับสมัคร →
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="relative p-5 lg:flex lg:items-center lg:p-7">
-                        <div
-                            class="w-full rounded-[22px] border border-white/30 bg-white p-6 text-aru-text shadow-2xl shadow-black/10 lg:p-7">
-                            <p class="text-xs font-bold uppercase tracking-[0.16em] text-aru-primary">Why ARU?</p>
-                            <h3 class="mt-2 text-xl font-extrabold">ทำไมต้อง ARU?</h3>
-                            <div class="mt-5 divide-y divide-aru-border/70 text-sm">
-                                <div class="flex items-center gap-3 py-3"><span
-                                        class="h-2 w-2 rounded-full bg-aru-gold"></span><span>คุณภาพการศึกษาได้มาตรฐาน</span>
-                                </div>
-                                <div class="flex items-center gap-3 py-3"><span
-                                        class="h-2 w-2 rounded-full bg-aru-gold"></span><span>อาจารย์ผู้เชี่ยวชาญ</span>
-                                </div>
-                                <div class="flex items-center gap-3 py-3"><span
-                                        class="h-2 w-2 rounded-full bg-aru-gold"></span><span>สิ่งสนับสนุนการเรียนรู้ครบครัน</span>
-                                </div>
-                                <div class="flex items-center gap-3 py-3"><span
-                                        class="h-2 w-2 rounded-full bg-aru-gold"></span><span>เชื่อมโยงชุมชนและท้องถิ่น</span>
-                                </div>
-                                <div class="flex items-center gap-3 py-3"><span
-                                        class="h-2 w-2 rounded-full bg-aru-gold"></span><span>โอกาสการทำงานและสร้างอาชีพ</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     {{-- =========================================================
         STATISTICS
     ========================================================== --}}
-    <section class="border-y border-aru-border/50 bg-aru-surface-soft py-8 lg:py-10">
+    <section class="bg-[#F8F4EE] py-10 sm:py-12 lg:py-14">
         <div class="webaru-container">
             <div
-                class="grid overflow-hidden rounded-[22px] border border-aru-border/70 bg-white sm:grid-cols-2 lg:grid-cols-5">
+                class="grid overflow-hidden rounded-[24px] border border-aru-border/60 bg-gradient-to-br from-white to-aru-surface-soft/50 shadow-[0_18px_45px_rgba(39,39,42,0.06)] sm:grid-cols-2 lg:grid-cols-5">
                 @foreach ($statistics as $index => $stat)
                     <div
                         class="relative px-5 py-6 text-center lg:py-7 {{ $index > 0 ? 'border-t border-aru-border/70 sm:border-t-0 lg:border-l' : '' }} {{ $index === 2 || $index === 4 ? 'sm:border-t' : '' }}">
@@ -473,36 +454,6 @@
         </div>
     </section>
 
-    {{-- =========================================================
-        ONLINE SERVICES
-    ========================================================== --}}
-    <section id="services" class="bg-white py-12 lg:py-16">
-        <div class="webaru-container">
-            <div class="mb-8">
-                <p class="text-xs font-bold uppercase tracking-[0.18em] text-aru-primary">Digital Services</p>
-                <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">บริการและระบบออนไลน์</h2>
-                <p class="mt-2 text-sm text-aru-muted">เข้าถึงระบบสำคัญของมหาวิทยาลัยได้อย่างรวดเร็วในจุดเดียว</p>
-            </div>
 
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-                @foreach ($services as $index => $service)
-                    <a href="#"
-                        class="group flex min-h-[128px] flex-col justify-between rounded-[20px] border border-aru-border/70 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-aru-primary/30 hover:shadow-xl hover:shadow-black/5">
-                        <div class="flex items-start justify-between gap-3">
-                            <span
-                                class="flex h-11 w-11 items-center justify-center rounded-2xl bg-aru-primary/10 text-sm font-extrabold text-aru-primary transition group-hover:bg-aru-primary group-hover:text-white">0{{ $index + 1 }}</span>
-                            <span
-                                class="text-aru-muted transition group-hover:translate-x-1 group-hover:text-aru-primary">↗</span>
-                        </div>
-                        <div class="mt-5">
-                            <h3 class="text-sm font-bold text-aru-text group-hover:text-aru-primary">
-                                {{ $service['title'] }}</h3>
-                            <p class="mt-1 text-[10px] uppercase tracking-wide text-aru-muted">{{ $service['en'] }}</p>
-                        </div>
-                    </a>
-                @endforeach
-            </div>
-        </div>
-    </section>
 
 @endsection

@@ -1,7 +1,9 @@
 @php
     use Illuminate\Support\Carbon;
 
-    $items = collect($items ?? [])->values();
+    $items = collect($items ?? [])
+        ->sortByDesc(fn ($item) => $item["published_at"] ?? "")
+        ->values();
     $allUrl = $allUrl ?? '#';
 
     $categories = collect(
@@ -111,8 +113,8 @@
         ->values();
 @endphp
 
-<section id="announcements" class="border-y border-aru-border/50 bg-aru-surface-soft/60 py-12 sm:py-14 lg:py-16"
-    aria-labelledby="announcements-title" x-data="announcementBoard({ items: @js($alpineItems) })">
+<section id="announcements" class="border-y border-aru-border/50 bg-aru-surface-soft/65 py-14 sm:py-16 lg:py-20"
+    aria-labelledby="announcements-title" x-data="announcementBoard({ items: @js($alpineItems), mobilePageSize: 4, desktopPageSize: 6 })">
 
     <div class="webaru-container">
         {{-- =====================================================
@@ -149,7 +151,7 @@
         {{-- =====================================================
             SEARCH AND CATEGORY FILTERS
         ====================================================== --}}
-        <div class="mt-8 overflow-hidden rounded-2xl border border-aru-border/70 bg-white shadow-sm lg:mt-10">
+        <div class="mt-10 overflow-hidden rounded-[24px] border border-aru-border/70 bg-white shadow-sm lg:mt-12">
             <form class="p-4 sm:p-5 lg:p-6" role="search" @submit.prevent>
                 <label for="announcement-search" class="mb-2 block text-sm font-bold text-aru-text">
                     ค้นหาข่าวสารและประกาศ
@@ -268,7 +270,7 @@
         {{-- =====================================================
             RESULT STATUS
         ====================================================== --}}
-        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#8A5A00]">Official Notices</p>
                 <h3 class="mt-1 text-lg font-extrabold text-aru-text sm:text-xl">รายการข่าวสารและประกาศ</h3>
@@ -283,7 +285,7 @@
         {{-- =====================================================
             ANNOUNCEMENT LIST
         ====================================================== --}}
-        <div class="mt-4 space-y-3">
+        <div class="mt-5 space-y-4">
             @forelse ($items as $index => $item)
                 @php
                     $publishedAt = Carbon::parse($item['published_at'])->timezone('Asia/Bangkok');
@@ -497,7 +499,18 @@
             @endif
         </div>
 
-        <div class="mt-7 flex justify-center">
+        <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <button type="button" x-cloak x-show="hasMore" @click="showMore()"
+                class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-aru-primary/25 bg-white px-6 text-sm font-bold text-aru-primary shadow-sm transition hover:-translate-y-0.5 hover:border-aru-primary/45 hover:bg-aru-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aru-primary">
+                ดูเพิ่มเติม
+                <span class="inline-flex min-w-7 items-center justify-center rounded-full bg-aru-primary/10 px-2 py-0.5 text-xs"
+                    x-text="remainingCount"></span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+            </button>
+
             <a href="{{ $allUrl }}"
                 class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-aru-primary px-6 text-sm font-bold text-white shadow-md shadow-aru-primary/15 transition hover:-translate-y-0.5 hover:bg-aru-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aru-primary">
                 ดูข่าวและประกาศทั้งหมด

@@ -4,7 +4,7 @@
 @endphp
 
 <section id="photogallery"
-    class="border-y border-aru-border/50 bg-white py-12 sm:py-14 lg:py-16"
+    class="border-y border-aru-border/50 bg-white py-14 sm:py-16 lg:py-20"
     aria-labelledby="photogallery-title">
     <div class="webaru-container">
 
@@ -12,7 +12,7 @@
             SECTION HEADER
         ====================================================== --}}
         <div
-            class="mb-8 flex flex-col gap-6 rounded-xl border border-aru-border/70 border-l-4 border-l-aru-primary bg-white px-5 py-6 shadow-sm sm:px-7 md:flex-row md:items-end md:justify-between lg:mb-10 lg:px-8 lg:py-7">
+            class="mb-10 flex flex-col gap-6 border-b border-aru-border/70 pb-7 md:flex-row md:items-end md:justify-between lg:mb-12 lg:pb-8">
             <div class="text-center md:text-left">
                 <span
                     class="inline-flex rounded-md bg-aru-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-aru-primary">
@@ -51,12 +51,12 @@
 
             <div
                 class="
-                    grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4
+                    grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4
                 ">
 
                 @foreach ($items as $item)
                     <article
-                        class="group flex flex-col overflow-hidden rounded-xl border border-aru-border/70 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-aru-primary/30 hover:shadow-lg hover:shadow-black/5">
+                        class="group flex flex-col overflow-hidden rounded-[24px] border border-aru-border/60 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-aru-primary/30 hover:shadow-lg hover:shadow-black/5">
 
                         {{-- =============================================
                             IMAGE

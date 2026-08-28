@@ -206,6 +206,17 @@ Alpine.data('announcementBoard', (config = {}) => ({
     query: '',
     category: 'all',
     items: Array.isArray(config.items) ? config.items : [],
+    mobilePageSize: Number(config.mobilePageSize) || 4,
+    desktopPageSize: Number(config.desktopPageSize) || 6,
+    visibleLimit: 4,
+    mediaQuery: null,
+
+    init() {
+        this.mediaQuery = window.matchMedia('(min-width: 640px)');
+        this.resetVisibleLimit();
+        this.mediaQuery.addEventListener('change', () => this.resetVisibleLimit());
+        this.$watch('query', () => this.resetVisibleLimit());
+    },
 
     normalize(value) {
         return String(value ?? '')
@@ -249,16 +260,40 @@ Alpine.data('announcementBoard', (config = {}) => ({
         return keywords.every((keyword) => searchableText.includes(keyword));
     },
 
+    get pageSize() {
+        return this.mediaQuery?.matches ? this.desktopPageSize : this.mobilePageSize;
+    },
+
+    get filteredIndexes() {
+        return this.items.reduce((indexes, item, index) => {
+            if (this.itemMatches(item)) {
+                indexes.push(index);
+            }
+
+            return indexes;
+        }, []);
+    },
+
     isVisible(index) {
-        const item = this.items[Number(index)];
-        return this.itemMatches(item);
+        return this.filteredIndexes
+            .slice(0, this.visibleLimit)
+            .includes(Number(index));
     },
 
     get filteredCount() {
-        return this.items.reduce(
-            (count, item) => count + (this.itemMatches(item) ? 1 : 0),
-            0,
-        );
+        return this.filteredIndexes.length;
+    },
+
+    get visibleCount() {
+        return Math.min(this.visibleLimit, this.filteredCount);
+    },
+
+    get remainingCount() {
+        return Math.max(this.filteredCount - this.visibleCount, 0);
+    },
+
+    get hasMore() {
+        return this.remainingCount > 0;
     },
 
     get hasActiveFilter() {
@@ -271,18 +306,27 @@ Alpine.data('announcementBoard', (config = {}) => ({
         }
 
         if (!this.hasActiveFilter) {
-            return `แสดง ${this.items.length} รายการล่าสุด`;
+            return `แสดง ${this.visibleCount} จาก ${this.items.length} รายการล่าสุด`;
         }
 
         if (this.filteredCount === 0) {
             return 'ไม่พบรายการที่ตรงกับการค้นหา';
         }
 
-        return `พบ ${this.filteredCount} รายการ`;
+        return `พบ ${this.filteredCount} รายการ แสดง ${this.visibleCount} รายการ`;
+    },
+
+    resetVisibleLimit() {
+        this.visibleLimit = this.pageSize;
+    },
+
+    showMore() {
+        this.visibleLimit += this.pageSize;
     },
 
     setCategory(category) {
         this.category = this.normalizeCategory(category);
+        this.resetVisibleLimit();
     },
 
     clearSearch() {
@@ -292,6 +336,7 @@ Alpine.data('announcementBoard', (config = {}) => ({
     resetFilters() {
         this.query = '';
         this.category = 'all';
+        this.resetVisibleLimit();
     },
 }));
 

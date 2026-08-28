@@ -16,7 +16,7 @@
 
 @if ($featured)
 
-    <section id="arunews" class="relative overflow-hidden bg-aru-surface-soft py-12 lg:py-16">
+    <section id="arunews" class="relative overflow-hidden border-y border-aru-border/50 bg-aru-surface-soft/65 py-14 sm:py-16 lg:py-20">
 
 
         <div class="webaru-container">
@@ -27,7 +27,7 @@
         ====================================================== --}}
 
             <div
-                class="mb-0 flex flex-col gap-6 rounded-t-xl border border-b-0 border-aru-border/70 border-t-4 border-t-aru-primary bg-white px-5 py-6
+                class="mb-0 flex flex-col gap-6 rounded-t-[24px] border border-b-0 border-aru-border/70 border-t-4 border-t-aru-primary bg-white px-5 py-6
                    sm:px-7 md:flex-row md:items-end md:justify-between
                    lg:px-8 lg:py-7">
 
