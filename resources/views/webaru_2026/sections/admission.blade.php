@@ -7,7 +7,7 @@
 
             <div class="relative grid lg:grid-cols-[0.85fr_1fr_0.95fr]">
                 <div class="relative min-h-[300px] overflow-hidden lg:min-h-[430px]">
-                    <img src="{{ asset('images/webaru_2026/admission/admission-students.jpg') }}" alt="สมัครเรียน ARU"
+                    <img src="{{ asset('images/webaru_2026/admission/admission-2.png') }}" alt="สมัครเรียน ARU"
                         loading="lazy" class="absolute inset-0 h-full w-full object-cover">
                     <div
                         class="absolute inset-0 bg-gradient-to-t from-[#74111B]/65 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#74111B]/80">
