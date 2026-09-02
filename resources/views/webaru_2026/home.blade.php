@@ -20,10 +20,42 @@
         ];
 
         $quickServices = [
-            ['label' => 'สำหรับนักศึกษา', 'subtitle' => 'Admission', 'url' => '#admission'],
-            ['label' => 'สำหรับบุคลากรสายวิชาการ', 'subtitle' => 'Student', 'url' => '#services'],
-            ['label' => 'สำหรับบุคลากรสายสนับสนุน', 'subtitle' => 'Online', 'url' => '#services'],
-            ['label' => 'ศิษย์เก่าและผู้สำเร็จการศึกษา', 'subtitle' => 'Contact', 'url' => '#contact'],
+            [
+                'label' => 'ระบบสารสนเทศมหาวิทยาลัย (UMIS)',
+                'subtitle' => 'ระบบสารสนเทศสำหรับบุคลากร นักศึกษา และผู้สำเร็จการศึกษา',
+                'url' => '#services',
+                'card_class' => 'border-[#CFE4F1] bg-[#F0F7FB] hover:border-[#A9D0E3]',
+                'number_class' => 'bg-[#DCEEF6] text-[#39799B] group-hover:bg-[#39799B] group-hover:text-white',
+                'accent_class' => 'bg-[#39799B]',
+                'focus_class' => 'focus-visible:outline-[#39799B]',
+            ],
+            [
+                'label' => 'ค้นหาเบอร์โทรศัพท์ภายในมหาวิทยาลัย (Phonebook)',
+                'subtitle' => 'รายชื่อบุคลากร มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา',
+                'url' => '#contact',
+                'card_class' => 'border-[#EADDBA] bg-[#FBF6EA] hover:border-[#DDC98F]',
+                'number_class' => 'bg-[#F1E5C5] text-[#85641F] group-hover:bg-[#9A7628] group-hover:text-white',
+                'accent_class' => 'bg-[#9A7628]',
+                'focus_class' => 'focus-visible:outline-[#9A7628]',
+            ],
+            [
+                'label' => 'การประเมินคุณธรรมและความโปร่งใส (ITA)',
+                'subtitle' => 'การประเมินคุณธรรมและความโปร่งใสในการดำเนินงานของหน่วยงานภาครัฐ',
+                'url' => '#contact',
+                'card_class' => 'border-[#CFE3D3] bg-[#EFF7F1] hover:border-[#AFCFB7]',
+                'number_class' => 'bg-[#DCECDF] text-[#477A57] group-hover:bg-[#477A57] group-hover:text-white',
+                'accent_class' => 'bg-[#477A57]',
+                'focus_class' => 'focus-visible:outline-[#477A57]',
+            ],
+            [
+                'label' => 'โรงเรียนสาธิตมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา',
+                'subtitle' => 'Demonstration School of Phranakhon Si Ayutthaya Rajabhat University',
+                'url' => '#contact',
+                'card_class' => 'border-[#DED3EB] bg-[#F5F1FA] hover:border-[#C6B5DA]',
+                'number_class' => 'bg-[#E8DFF2] text-[#765D93] group-hover:bg-[#765D93] group-hover:text-white',
+                'accent_class' => 'bg-[#765D93]',
+                'focus_class' => 'focus-visible:outline-[#765D93]',
+            ],
         ];
 
         $aruNews = [
