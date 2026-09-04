@@ -17,6 +17,29 @@ test('the WebARU home page renders the responsive hero carousel', function () {
         ->assertSee(':aria-pressed="userPaused.toString()"', false);
 });
 
+test('the WebARU home page renders the reference footer structure', function () {
+    $response = $this->get(route('2026.home'));
+
+    $response
+        ->assertSuccessful()
+        ->assertSee('id="contact"', false)
+        ->assertSee('images/webaru_2026/logo/aru-wordmark.png', false)
+        ->assertSee('images/webaru_2026/footer/footer-thai-pattern.svg', false)
+        ->assertSee('รู้จัก ARU')
+        ->assertSee('บริการสำคัญ')
+        ->assertSee('ติดต่อและเยี่ยมชม')
+        ->assertSee('aria-label="ช่องทางสังคมออนไลน์"', false)
+        ->assertSee('href="#home"', false);
+});
+
+test('the WebARU footer formats a supplied visitor count', function () {
+    $footer = view('webaru_2026.partials.footer', [
+        'visitorCount' => 1_234_567,
+    ])->render();
+
+    expect($footer)->toContain('1,234,567');
+});
+
 test('the root and WebARU pages load independent Vite entries', function () {
     $this->get('/')
         ->assertSuccessful()
