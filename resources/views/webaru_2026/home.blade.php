@@ -342,272 +342,175 @@
             ],
         ];
 
-        $quickLinkFeatured = [
-            [
-                'key' => 'phonebook',
-                'title' => 'สมุดโทรศัพท์',
-                'description' => 'รายชื่อบุคลากร มหาวิทยาลัยอยุธยา',
-                'count' => '2.0k',
-                'count_label' => 'ครั้ง',
-                'url' => '#',
-                'theme' => 'red',
-            ],
-            [
-                'key' => 'knowledge',
-                'title' => 'การจัดการความรู้',
-                'description' => 'คลังความรู้และองค์ความรู้ เพื่อการเรียนรู้และพัฒนาอย่างต่อเนื่อง',
-                'count' => '12.4k',
-                'count_label' => 'ครั้ง',
-                'url' => '#',
-                'theme' => 'gold',
-            ],
-            [
-                'key' => 'assessment',
-                'title' => 'ทะเบียนผู้ประเมิน',
-                'description' => 'ขึ้นทะเบียนผู้ประเมินคุณภาพการศึกษา',
-                'count' => '2.1k',
-                'count_label' => 'ครั้ง',
-                'url' => '#',
-                'theme' => 'blue',
-            ],
-            [
-                'key' => 'mooc',
-                'title' => 'ARU MOOC',
-                'description' => 'ระบบเรียนรู้ออนไลน์ สำหรับทุกคน',
-                'count' => '18.7k',
-                'count_label' => 'ครั้ง',
-                'url' => '#',
-                'theme' => 'neutral',
-            ],
-            [
-                'key' => 'legacy120',
-                'title' => 'ตำรา/หนังสือ',
-                'description' => 'โครงการตำรา/หนังสือเนื่องในโอกาสมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา ครบรอบ 120 ปี',
-                'count' => '9.3k',
-                'count_label' => 'ครั้ง',
-                'url' => '#',
-                'theme' => 'amber',
-            ],
-        ];
+        $quickLinks = [
+            'sectionLabel' => 'QUICK LINKS',
+            'sectionTitleAccent' => 'ลิงก์ด่วน',
+            'sectionTitleSuffix' => ' สำหรับคุณ',
+            'sectionDescription' => 'บริการและระบบสำคัญที่คุณอาจต้องการใช้งาน',
+            'allDirectoryUrl' => '#',
 
-        $quickLinkGroups = [
-            [
-                'key' => 'student',
-                'title' => 'สำหรับนักศึกษา',
-                'icon' => 'student-cap',
-                'accent' => 'red',
-                'all_url' => '#',
-                'items' => [
-                    [
-                        'key' => 'athens',
-                        'title' => 'Open Athens',
-                        'description' => 'ระบบเข้าใช้งานทรัพยากรอิเล็กทรอนิกส์',
-                        'count' => '8.6k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'report',
-                        'title' => 'รายงานผล',
-                        'description' => 'การติดตาม ตรวจสอบ และประเมินผล',
-                        'count' => '5.2k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'external-journal',
-                        'title' => 'รายงานต่างประเทศ',
-                        'description' => 'ฐานข้อมูลข่าวสารนานาชาติ',
-                        'count' => '2.9k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'student-dev',
-                        'title' => 'กองพัฒนานักศึกษา',
-                        'description' => 'บริการและสวัสดิการนักศึกษา',
-                        'count' => '7.1k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'scholarship',
-                        'title' => 'ทุนการศึกษา',
-                        'description' => 'ข้อมูลทุนการศึกษาและทุนสนับสนุน',
-                        'count' => '4.3k',
-                        'url' => '#',
-                    ],
+            // ตัวเลข visits ด้านล่างเป็นค่าตัวอย่างสำหรับงานออกแบบ
+            // เปลี่ยนเป็นค่าจริงจากฐานข้อมูล/Analytics ได้ภายหลัง
+            'featuredLinks' => [
+                [
+                    'key' => 'knowledge',
+                    'title' => 'การจัดการความรู้ (Knowledge Management)',
+                    'url' => '#',
+                    'visits' => 12400,
+                    'theme' => 'red',
+                ],
+                [
+                    'key' => 'assessment',
+                    'title' => 'ทะเบียนผู้ประเมิน คุณภาพการศึกษาภายใน (Assessment)',
+                    'url' => '#',
+                    'visits' => 2100,
+                    'theme' => 'red',
+                ],
+                [
+                    'key' => 'mooc',
+                    'title' => 'ARU MOOC เรียนออนไลน์สำหรับการเรียนรู้ด้วยตนเอง',
+                    'url' => '#',
+                    'visits' => 18700,
+                    'theme' => 'red',
+                ],
+                [
+                    'key' => 'legacy120',
+                    'title' => 'ตำรา/หนังสือเนื่องในโอกาสมหาวิทยาลัยราชภัฏพระนครศรีอยุธยาครบรอบ 120 ปี',
+                    'url' => '#',
+                    'visits' => 9300,
+                    'theme' => 'orange',
+                ],
+                [
+                    'key' => 'powerpoint',
+                    'title' => 'เอกสารประกอบการสอนอาจารย์ (PowerPoint)',
+                    'url' => '#',
+                    'visits' => 6400,
+                    'theme' => 'red',
                 ],
             ],
-            [
-                'key' => 'personnel',
-                'title' => 'รายงานผลการดำเนินงาน',
-                'icon' => 'briefcase',
-                'accent' => 'orange',
-                'all_url' => '#',
-                'items' => [
-                    [
-                        'key' => 'ethics',
-                        'title' => 'องค์กรคุณธรรม',
-                        'description' => 'องค์กรคุณธรรม',
-                        'count' => '3.1k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'personnel-system',
-                        'title' => 'ระบบสารสนเทศบุคลากร',
-                        'description' => 'ระบบบริหารจัดการบุคลากร',
-                        'count' => '6.8k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'hr-news',
-                        'title' => 'งานทรัพยากรบุคคล',
-                        'description' => 'ข่าวสารและบริการด้านบุคลากร',
-                        'count' => '5.4k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'ita',
-                        'title' => 'ITA',
-                        'description' => 'การประเมินคุณธรรมและความโปร่งใส',
-                        'count' => '4.7k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'law',
-                        'title' => 'กฎหมายที่เกี่ยวข้อง',
-                        'description' => 'กฎหมายและระเบียบที่เกี่ยวข้อง',
-                        'count' => '2.2k',
-                        'url' => '#',
+
+            'quickLinkGroups' => [
+                [
+                    'key' => 'governance',
+                    'title' => 'ธรรมาภิบาลและสภามหาวิทยาลัย',
+                    'icon' => 'council',
+                    'theme' => 'red',
+                    'all_url' => '#',
+                    'items' => [
+                        [
+                            'key' => 'report',
+                            'title' => 'งานกิจการสภามหาวิทยาลัย รายงานผลการดำเนินการติดตาม ตรวจสอบ ประเมิน',
+                            'url' => '#',
+                            'visits' => 5200,
+                        ],
+                        [
+                            'key' => 'term',
+                            'title' => 'งานกิจการสภามหาวิทยาลัย วาระการดำรงตำแหน่งของผู้บริหารและกรรมการชุดต่าง ๆ',
+                            'url' => '#',
+                            'visits' => 1800,
+                        ],
                     ],
                 ],
-            ],
-            [
-                'key' => 'information',
-                'title' => 'ข้อมูลและสารสนเทศ',
-                'icon' => 'chart',
-                'accent' => 'blue',
-                'all_url' => '#',
-                'items' => [
-                    [
-                        'key' => 'open-data',
-                        'title' => 'การเปิดเผยข้อมูลสาธารณะ (Open Data)',
-                        'description' => 'ข้อมูลสาธารณะของมหาวิทยาลัย',
-                        'count' => '12.7k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'powerpolicy',
-                        'title' => 'PowerPolicy',
-                        'description' => 'เอกสารประกอบการบรรยาย/การสอน',
-                        'count' => '3.6k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'service-stats',
-                        'title' => 'ข้อมูลเชิงสถิติการให้บริการ',
-                        'description' => 'สถิติการให้บริการของมหาวิทยาลัย',
-                        'count' => '2.8k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'e-meeting',
-                        'title' => 'ระบบการประชุมอิเล็กทรอนิกส์',
-                        'description' => 'จองห้องประชุมออนไลน์',
-                        'count' => '4.9k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'e-office',
-                        'title' => 'ระบบสารบรรณอิเล็กทรอนิกส์',
-                        'description' => 'ระบบจัดการเอกสารราชการ',
-                        'count' => '6.5k',
-                        'url' => '#',
+                [
+                    'key' => 'public-information',
+                    'title' => 'ข้อมูลสาธารณะและนโยบาย',
+                    'icon' => 'open-data',
+                    'theme' => 'orange',
+                    'all_url' => '#',
+                    'items' => [
+                        [
+                            'key' => 'open-data',
+                            'title' => 'การเปิดเผยข้อมูลสาธารณะ OPEN DATA 2026',
+                            'url' => '#',
+                            'visits' => 12700,
+                        ],
+                        [
+                            'key' => 'pdpa',
+                            'title' => 'ประกาศมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา นโยบายคุ้มครองข้อมูลส่วนบุคคล',
+                            'url' => '#',
+                            'visits' => 4000,
+                        ],
                     ],
                 ],
-            ],
-            [
-                'key' => 'security',
-                'title' => 'ความปลอดภัยและนโยบาย',
-                'icon' => 'shield',
-                'accent' => 'green',
-                'all_url' => '#',
-                'items' => [
-                    [
-                        'key' => 'pdpa',
-                        'title' => 'นโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA)',
-                        'description' => 'นโยบายและแบบปฏิบัติ PDPA',
-                        'count' => '4.0k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'complaint',
-                        'title' => 'กฎหมายที่เกี่ยวข้อง',
-                        'description' => 'พระราชบัญญัติ ระเบียบ ข้อบังคับ ประกาศ และคำสั่ง',
-                        'count' => '3.2k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'air-quality',
-                        'title' => 'วาระการดำรงตำแหน่ง',
-                        'description' => 'วาระการดำรงตำแหน่งของผู้บริหารและกรรมการชุดต่างๆ',
-                        'count' => '1.8k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'procurement',
-                        'title' => 'งานพัสดุ',
-                        'description' => 'จัดซื้อจัดจ้างและพัสดุ',
-                        'count' => '5.2k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'privacy',
-                        'title' => 'ข้อมูลส่วนบุคคล',
-                        'description' => 'จัดการการขอใช้สิทธิ์ข้อมูลส่วนบุคคล',
-                        'count' => '2.6k',
-                        'url' => '#',
+                [
+                    'key' => 'sustainability',
+                    'title' => 'คุณธรรมและความยั่งยืน',
+                    'icon' => 'sdgs',
+                    'theme' => 'green',
+                    'all_url' => '#',
+                    'items' => [
+                        [
+                            'key' => 'ita',
+                            'title' => 'ITA รายงานองค์กรคุณธรรม',
+                            'url' => '#',
+                            'visits' => 3100,
+                        ],
+                        [
+                            'key' => 'u2t',
+                            'title' => 'โครงการยกระดับเศรษฐกิจและสังคมรายตำบลแบบบูรณาการ U2T',
+                            'url' => '#',
+                            'visits' => 2300,
+                        ],
+                        [
+                            'key' => 'sdgs',
+                            'title' => 'การขับเคลื่อนเป้าหมายการพัฒนาที่ยั่งยืน ARU SDGs',
+                            'url' => '#',
+                            'visits' => 3600,
+                        ],
                     ],
                 ],
-            ],
-            [
-                'key' => 'support',
-                'title' => 'บริการและระบบสนับสนุน',
-                'icon' => 'book-open',
-                'accent' => 'purple',
-                'all_url' => '#',
-                'items' => [
-                    [
-                        'key' => 'planning',
-                        'title' => 'กองนโยบายและแผน',
-                        'description' => 'แผนยุทธศาสตร์และงบประมาณ',
-                        'count' => '4.1k',
-                        'url' => '#',
+                [
+                    'key' => 'law-and-personnel',
+                    'title' => 'กฎหมายและบุคลากร',
+                    'icon' => 'hr',
+                    'theme' => 'purple',
+                    'all_url' => '#',
+                    'items' => [
+                        [
+                            'key' => 'law',
+                            'title' => 'กฎหมายที่เกี่ยวข้อง งานทรัพยากรบุคคล กองกลาง สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 2200,
+                        ],
+                        [
+                            'key' => 'hr',
+                            'title' => 'งานทรัพยากรบุคคล กองกลาง สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 5400,
+                        ],
                     ],
-                    [
-                        'key' => 'u2t',
-                        'title' => 'U2T',
-                        'description' => 'มหาวิทยาลัยสู่ตำบล',
-                        'count' => '2.3k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'sdgs',
-                        'title' => 'SDGs',
-                        'description' => 'เป้าหมายการพัฒนาที่ยั่งยืน',
-                        'count' => '3.6k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'dictionary',
-                        'title' => 'อักษรวิสุทธิ์',
-                        'description' => 'ตรวจสอบการใช้ภาษาไทย',
-                        'count' => '1.6k',
-                        'url' => '#',
-                    ],
-                    [
-                        'key' => 'phonebook',
-                        'title' => 'สมุดโทรศัพท์',
-                        'description' => 'รายชื่อและหมายเลขโทรศัพท์',
-                        'count' => '2.0k',
-                        'url' => '#',
+                ],
+                [
+                    'key' => 'support-units',
+                    'title' => 'หน่วยงานสนับสนุน',
+                    'icon' => 'building',
+                    'theme' => 'blue',
+                    'all_url' => '#',
+                    'items' => [
+                        [
+                            'key' => 'student-development',
+                            'title' => 'กองพัฒนานักศึกษา สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 3200,
+                        ],
+                        [
+                            'key' => 'planning',
+                            'title' => 'กองนโยบายและแผน สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 2500,
+                        ],
+                        [
+                            'key' => 'procurement',
+                            'title' => 'งานพัสดุ กองกลาง สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 2800,
+                        ],
+                        [
+                            'key' => 'education-services',
+                            'title' => 'กองบริการการศึกษา สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 4100,
+                        ],
                     ],
                 ],
             ],
@@ -671,16 +574,12 @@
     {{-- =========================================================
         QUICK LINKS
     ========================================================== --}}
-    @include('webaru_2026.sections.quick-link', [
-        'featuredLinks' => $quickLinkFeatured,
-        'quickLinkGroups' => $quickLinkGroups,
-    ])
-
+    @include('webaru_2026.sections.quick_link', $quickLinks)
 
     {{-- =========================================================
         FACULTIES
     ========================================================== --}}
-    <section id="faculties" class="border-y border-aru-border/50 bg-white py-14 sm:py-16 lg:py-20">
+    {{-- <section id="faculties" class="border-y border-aru-border/50 bg-white py-14 sm:py-16 lg:py-20">
         <div class="webaru-container">
             <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-12">
                 <div>
@@ -710,13 +609,13 @@
                 @endforeach
             </div>
         </div>
-    </section>
+    </section> --}}
 
 
     {{-- =========================================================
         STATISTICS
     ========================================================== --}}
-    <section class="bg-[#F8F4EE] py-10 sm:py-12 lg:py-14">
+    {{-- <section class="bg-[#F8F4EE] py-10 sm:py-12 lg:py-14">
         <div class="webaru-container">
             <div
                 class="grid overflow-hidden rounded-[24px] border border-aru-border/60 bg-gradient-to-br from-white to-aru-surface-soft/50 shadow-[0_18px_45px_rgba(39,39,42,0.06)] sm:grid-cols-2 lg:grid-cols-5">
@@ -730,7 +629,7 @@
                 @endforeach
             </div>
         </div>
-    </section>
+    </section> --}}
 
 
 

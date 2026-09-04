@@ -1,4 +1,276 @@
 @php
+
+    $quickLinkFeatured = [
+        [
+            'key' => 'phonebook',
+            'title' => 'สมุดโทรศัพท์',
+            'description' => 'รายชื่อบุคลากร มหาวิทยาลัยอยุธยา',
+            'count' => '2.0k',
+            'count_label' => 'ครั้ง',
+            'url' => '#',
+            'theme' => 'red',
+        ],
+        [
+            'key' => 'knowledge',
+            'title' => 'การจัดการความรู้',
+            'description' => 'คลังความรู้และองค์ความรู้ เพื่อการเรียนรู้และพัฒนาอย่างต่อเนื่อง',
+            'count' => '12.4k',
+            'count_label' => 'ครั้ง',
+            'url' => '#',
+            'theme' => 'gold',
+        ],
+        [
+            'key' => 'assessment',
+            'title' => 'ทะเบียนผู้ประเมิน',
+            'description' => 'ขึ้นทะเบียนผู้ประเมินคุณภาพการศึกษา',
+            'count' => '2.1k',
+            'count_label' => 'ครั้ง',
+            'url' => '#',
+            'theme' => 'blue',
+        ],
+        [
+            'key' => 'mooc',
+            'title' => 'ARU MOOC',
+            'description' => 'ระบบเรียนรู้ออนไลน์ สำหรับทุกคน',
+            'count' => '18.7k',
+            'count_label' => 'ครั้ง',
+            'url' => '#',
+            'theme' => 'neutral',
+        ],
+        [
+            'key' => 'legacy120',
+            'title' => 'ตำรา/หนังสือ',
+            'description' => 'โครงการตำรา/หนังสือเนื่องในโอกาสมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา ครบรอบ 120 ปี',
+            'count' => '9.3k',
+            'count_label' => 'ครั้ง',
+            'url' => '#',
+            'theme' => 'amber',
+        ],
+    ];
+
+    $quickLinkGroups = [
+        [
+            'key' => 'student',
+            'title' => 'สำหรับนักศึกษา',
+            'icon' => 'student-cap',
+            'accent' => 'red',
+            'all_url' => '#',
+            'items' => [
+                [
+                    'key' => 'athens',
+                    'title' => 'Open Athens',
+                    'description' => 'ระบบเข้าใช้งานทรัพยากรอิเล็กทรอนิกส์',
+                    'count' => '8.6k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'report',
+                    'title' => 'รายงานผล',
+                    'description' => 'การติดตาม ตรวจสอบ และประเมินผล',
+                    'count' => '5.2k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'external-journal',
+                    'title' => 'รายงานต่างประเทศ',
+                    'description' => 'ฐานข้อมูลข่าวสารนานาชาติ',
+                    'count' => '2.9k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'student-dev',
+                    'title' => 'กองพัฒนานักศึกษา',
+                    'description' => 'บริการและสวัสดิการนักศึกษา',
+                    'count' => '7.1k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'scholarship',
+                    'title' => 'ทุนการศึกษา',
+                    'description' => 'ข้อมูลทุนการศึกษาและทุนสนับสนุน',
+                    'count' => '4.3k',
+                    'url' => '#',
+                ],
+            ],
+        ],
+        [
+            'key' => 'personnel',
+            'title' => 'รายงานผลการดำเนินงาน',
+            'icon' => 'briefcase',
+            'accent' => 'orange',
+            'all_url' => '#',
+            'items' => [
+                [
+                    'key' => 'ethics',
+                    'title' => 'องค์กรคุณธรรม',
+                    'description' => 'องค์กรคุณธรรม',
+                    'count' => '3.1k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'personnel-system',
+                    'title' => 'ระบบสารสนเทศบุคลากร',
+                    'description' => 'ระบบบริหารจัดการบุคลากร',
+                    'count' => '6.8k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'hr-news',
+                    'title' => 'งานทรัพยากรบุคคล',
+                    'description' => 'ข่าวสารและบริการด้านบุคลากร',
+                    'count' => '5.4k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'ita',
+                    'title' => 'ITA',
+                    'description' => 'การประเมินคุณธรรมและความโปร่งใส',
+                    'count' => '4.7k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'law',
+                    'title' => 'กฎหมายที่เกี่ยวข้อง',
+                    'description' => 'กฎหมายและระเบียบที่เกี่ยวข้อง',
+                    'count' => '2.2k',
+                    'url' => '#',
+                ],
+            ],
+        ],
+        [
+            'key' => 'information',
+            'title' => 'ข้อมูลและสารสนเทศ',
+            'icon' => 'chart',
+            'accent' => 'blue',
+            'all_url' => '#',
+            'items' => [
+                [
+                    'key' => 'open-data',
+                    'title' => 'การเปิดเผยข้อมูลสาธารณะ (Open Data)',
+                    'description' => 'ข้อมูลสาธารณะของมหาวิทยาลัย',
+                    'count' => '12.7k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'powerpolicy',
+                    'title' => 'PowerPolicy',
+                    'description' => 'เอกสารประกอบการบรรยาย/การสอน',
+                    'count' => '3.6k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'service-stats',
+                    'title' => 'ข้อมูลเชิงสถิติการให้บริการ',
+                    'description' => 'สถิติการให้บริการของมหาวิทยาลัย',
+                    'count' => '2.8k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'e-meeting',
+                    'title' => 'ระบบการประชุมอิเล็กทรอนิกส์',
+                    'description' => 'จองห้องประชุมออนไลน์',
+                    'count' => '4.9k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'e-office',
+                    'title' => 'ระบบสารบรรณอิเล็กทรอนิกส์',
+                    'description' => 'ระบบจัดการเอกสารราชการ',
+                    'count' => '6.5k',
+                    'url' => '#',
+                ],
+            ],
+        ],
+        [
+            'key' => 'security',
+            'title' => 'ความปลอดภัยและนโยบาย',
+            'icon' => 'shield',
+            'accent' => 'green',
+            'all_url' => '#',
+            'items' => [
+                [
+                    'key' => 'pdpa',
+                    'title' => 'นโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA)',
+                    'description' => 'นโยบายและแบบปฏิบัติ PDPA',
+                    'count' => '4.0k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'complaint',
+                    'title' => 'กฎหมายที่เกี่ยวข้อง',
+                    'description' => 'พระราชบัญญัติ ระเบียบ ข้อบังคับ ประกาศ และคำสั่ง',
+                    'count' => '3.2k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'air-quality',
+                    'title' => 'วาระการดำรงตำแหน่ง',
+                    'description' => 'วาระการดำรงตำแหน่งของผู้บริหารและกรรมการชุดต่างๆ',
+                    'count' => '1.8k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'procurement',
+                    'title' => 'งานพัสดุ',
+                    'description' => 'จัดซื้อจัดจ้างและพัสดุ',
+                    'count' => '5.2k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'privacy',
+                    'title' => 'ข้อมูลส่วนบุคคล',
+                    'description' => 'จัดการการขอใช้สิทธิ์ข้อมูลส่วนบุคคล',
+                    'count' => '2.6k',
+                    'url' => '#',
+                ],
+            ],
+        ],
+        [
+            'key' => 'support',
+            'title' => 'บริการและระบบสนับสนุน',
+            'icon' => 'book-open',
+            'accent' => 'purple',
+            'all_url' => '#',
+            'items' => [
+                [
+                    'key' => 'planning',
+                    'title' => 'กองนโยบายและแผน',
+                    'description' => 'แผนยุทธศาสตร์และงบประมาณ',
+                    'count' => '4.1k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'u2t',
+                    'title' => 'U2T',
+                    'description' => 'มหาวิทยาลัยสู่ตำบล',
+                    'count' => '2.3k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'sdgs',
+                    'title' => 'SDGs',
+                    'description' => 'เป้าหมายการพัฒนาที่ยั่งยืน',
+                    'count' => '3.6k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'dictionary',
+                    'title' => 'อักษรวิสุทธิ์',
+                    'description' => 'ตรวจสอบการใช้ภาษาไทย',
+                    'count' => '1.6k',
+                    'url' => '#',
+                ],
+                [
+                    'key' => 'phonebook',
+                    'title' => 'สมุดโทรศัพท์',
+                    'description' => 'รายชื่อและหมายเลขโทรศัพท์',
+                    'count' => '2.0k',
+                    'url' => '#',
+                ],
+            ],
+        ],
+    ];
+
     $sectionLabel = $sectionLabel ?? 'QUICK LINKS';
     $sectionDescription =
         $sectionDescription ??
@@ -232,12 +504,12 @@
             SECTION HEADER
         ========================================================== --}}
         <header class="mx-auto max-w-5xl text-center">
-            <p class="inline-flex rounded-md bg-aru-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-aru-primary">
+            <p
+                class="inline-flex rounded-md bg-aru-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-aru-primary">
                 {{ $sectionLabel }}
             </p>
 
-            <h2 id="quick-links-title"
-                class="mt-3 text-2xl font-extrabold tracking-tight text-aru-primary sm:text-3xl">
+            <h2 id="quick-links-title" class="mt-3 text-2xl font-extrabold tracking-tight text-aru-primary sm:text-3xl">
                 บริการและระบบ<span class="text-[#8A5A00]">ออนไลน์</span>
             </h2>
 
