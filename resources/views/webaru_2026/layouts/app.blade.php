@@ -26,7 +26,11 @@
         @yield('content')
     </main>
 
-    @include('webaru_2026.partials.footer')
+
+    @include('webaru_2026.partials.footer', [
+        'visitorCount' => $visitorCount ?? 0,
+    ])
+
     @stack('scripts')
 </body>
 

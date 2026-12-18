@@ -3,8 +3,7 @@
     $allUrl = $allUrl ?? '#';
 @endphp
 
-<section id="photogallery"
-    class="border-y border-aru-border/50 bg-white py-14 sm:py-16 lg:py-20"
+<section id="photogallery" class="border-y border-aru-border/50 bg-white py-10 sm:py-12 lg:py-14"
     aria-labelledby="photogallery-title">
     <div class="webaru-container">
 
@@ -12,7 +11,7 @@
             SECTION HEADER
         ====================================================== --}}
         <div
-            class="mb-10 flex flex-col gap-6 border-b border-aru-border/70 pb-7 md:flex-row md:items-end md:justify-between lg:mb-12 lg:pb-8">
+            class="mb-7 flex flex-col gap-4 border-b border-aru-border/70 pb-5 md:flex-row md:items-end md:justify-between lg:mb-8 lg:pb-6">
             <div class="text-center md:text-left">
                 <span
                     class="inline-flex rounded-md bg-aru-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-aru-primary">
@@ -49,8 +48,7 @@
         ====================================================== --}}
         @if ($items->isNotEmpty())
 
-            <div
-                class="
+            <div class="
                     grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4
                 ">
 
@@ -72,8 +70,8 @@
                                    focus-visible:outline-aru-primary"
                             aria-label="ชมภาพกิจกรรม {{ $item['title'] }}">
 
-                            <img src="{{ $item['thumbnail_url'] }}"
-                                alt="{{ $item['title'] }}" loading="lazy" decoding="async"
+                            <img src="{{ $item['thumbnail_url'] }}" alt="{{ $item['title'] }}" loading="lazy"
+                                decoding="async"
                                 class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.025]">
 
 
@@ -83,8 +81,7 @@
                         {{-- =============================================
                             CONTENT
                         ============================================== --}}
-                        <div
-                            class="flex flex-1 flex-col p-5">
+                        <div class="flex flex-1 flex-col p-5">
 
                             {{-- Semantic chip --}}
                             <div>
@@ -219,7 +216,6 @@
                 @endforeach
 
             </div>
-
         @else
             {{-- =====================================================
                 EMPTY STATE

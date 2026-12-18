@@ -20,10 +20,42 @@
         ];
 
         $quickServices = [
-            ['label' => 'สำหรับนักศึกษา', 'subtitle' => 'Admission', 'url' => '#admission'],
-            ['label' => 'สำหรับบุคลากรสายวิชาการ', 'subtitle' => 'Student', 'url' => '#services'],
-            ['label' => 'สำหรับบุคลากรสายสนับสนุน', 'subtitle' => 'Online', 'url' => '#services'],
-            ['label' => 'ศิษย์เก่าและผู้สำเร็จการศึกษา', 'subtitle' => 'Contact', 'url' => '#contact'],
+            [
+                'label' => 'ระบบสารสนเทศมหาวิทยาลัย (UMIS)',
+                'subtitle' => 'ระบบสารสนเทศสำหรับบุคลากร นักศึกษา และผู้สำเร็จการศึกษา',
+                'url' => '#services',
+                'card_class' => 'border-[#CFE4F1] bg-[#F0F7FB] hover:border-[#A9D0E3]',
+                'number_class' => 'bg-[#DCEEF6] text-[#39799B] group-hover:bg-[#39799B] group-hover:text-white',
+                'accent_class' => 'bg-[#39799B]',
+                'focus_class' => 'focus-visible:outline-[#39799B]',
+            ],
+            [
+                'label' => 'ค้นหาเบอร์โทรศัพท์ภายในมหาวิทยาลัย (Phonebook)',
+                'subtitle' => 'รายชื่อบุคลากร มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา',
+                'url' => '#contact',
+                'card_class' => 'border-[#EADDBA] bg-[#FBF6EA] hover:border-[#DDC98F]',
+                'number_class' => 'bg-[#F1E5C5] text-[#85641F] group-hover:bg-[#9A7628] group-hover:text-white',
+                'accent_class' => 'bg-[#9A7628]',
+                'focus_class' => 'focus-visible:outline-[#9A7628]',
+            ],
+            [
+                'label' => 'การประเมินคุณธรรมและความโปร่งใส (ITA)',
+                'subtitle' => 'การประเมินคุณธรรมและความโปร่งใสในการดำเนินงานของหน่วยงานภาครัฐ',
+                'url' => '#contact',
+                'card_class' => 'border-[#CFE3D3] bg-[#EFF7F1] hover:border-[#AFCFB7]',
+                'number_class' => 'bg-[#DCECDF] text-[#477A57] group-hover:bg-[#477A57] group-hover:text-white',
+                'accent_class' => 'bg-[#477A57]',
+                'focus_class' => 'focus-visible:outline-[#477A57]',
+            ],
+            [
+                'label' => 'โรงเรียนสาธิตมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา',
+                'subtitle' => 'Demonstration School of Phranakhon Si Ayutthaya Rajabhat University',
+                'url' => '#contact',
+                'card_class' => 'border-[#DED3EB] bg-[#F5F1FA] hover:border-[#C6B5DA]',
+                'number_class' => 'bg-[#E8DFF2] text-[#765D93] group-hover:bg-[#765D93] group-hover:text-white',
+                'accent_class' => 'bg-[#765D93]',
+                'focus_class' => 'focus-visible:outline-[#765D93]',
+            ],
         ];
 
         $aruNews = [
@@ -276,15 +308,6 @@
             ['number' => '200+', 'label' => 'เครือข่ายความร่วมมือ'],
         ];
 
-        $yourVoiceItems = [
-            ['title' => 'ถามตอบข้อสงสัย', 'en' => 'Suggestions'],
-            ['title' => 'แจ้งเรื่องร้องเรียน', 'en' => 'Complaints'],
-            ['title' => 'ร้องเรียนการทุจริตและประพฤติมิชอบ', 'en' => 'Corruption Report'],
-            ['title' => 'ศูนย์ร้องเรียน ป.ป.ช', 'en' => 'Service Report'],
-            ['title' => 'ศูนย์ร้องเรียน ป.ป.ท', 'en' => 'Message to President'],
-            ['title' => 'ส่งข้อความถึงอธิการบดี', 'en' => 'Satisfaction Survey'],
-        ];
-
         $aruTubeFeatured = [
             'video_id' => '2qlrjaGQqyY',
             'title' => 'วีดิทัศน์แนะนำมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา 2569',
@@ -319,6 +342,180 @@
             ],
         ];
 
+        $quickLinks = [
+            'sectionLabel' => 'QUICK LINKS',
+            'sectionTitleAccent' => 'ลิงก์ด่วน',
+            'sectionTitleSuffix' => ' สำหรับคุณ',
+            'sectionDescription' => 'บริการและระบบสำคัญที่คุณอาจต้องการใช้งาน',
+            'allDirectoryUrl' => '#',
+
+            // ตัวเลข visits ด้านล่างเป็นค่าตัวอย่างสำหรับงานออกแบบ
+            // เปลี่ยนเป็นค่าจริงจากฐานข้อมูล/Analytics ได้ภายหลัง
+            'featuredLinks' => [
+                [
+                    'key' => 'knowledge',
+                    'title' => 'การจัดการความรู้ (Knowledge Management)',
+                    'url' => '#',
+                    'visits' => 12400,
+                    'theme' => 'red',
+                ],
+                [
+                    'key' => 'assessment',
+                    'title' => 'ทะเบียนผู้ประเมิน คุณภาพการศึกษาภายใน (Assessment)',
+                    'url' => '#',
+                    'visits' => 2100,
+                    'theme' => 'red',
+                ],
+                [
+                    'key' => 'mooc',
+                    'title' => 'ARU MOOC เรียนออนไลน์สำหรับการเรียนรู้ด้วยตนเอง',
+                    'url' => '#',
+                    'visits' => 18700,
+                    'theme' => 'red',
+                ],
+                [
+                    'key' => 'legacy120',
+                    'title' => 'ตำรา/หนังสือเนื่องในโอกาสมหาวิทยาลัยราชภัฏพระนครศรีอยุธยาครบรอบ 120 ปี',
+                    'url' => '#',
+                    'visits' => 9300,
+                    'theme' => 'orange',
+                ],
+                [
+                    'key' => 'powerpoint',
+                    'title' => 'เอกสารประกอบการสอนอาจารย์ (PowerPoint)',
+                    'url' => '#',
+                    'visits' => 6400,
+                    'theme' => 'red',
+                ],
+            ],
+
+            'quickLinkGroups' => [
+                [
+                    'key' => 'governance',
+                    'title' => 'ธรรมาภิบาลและสภามหาวิทยาลัย',
+                    'icon' => 'council',
+                    'theme' => 'red',
+                    'all_url' => '#',
+                    'items' => [
+                        [
+                            'key' => 'report',
+                            'title' => 'งานกิจการสภามหาวิทยาลัย รายงานผลการดำเนินการติดตาม ตรวจสอบ ประเมิน',
+                            'url' => '#',
+                            'visits' => 5200,
+                        ],
+                        [
+                            'key' => 'term',
+                            'title' => 'งานกิจการสภามหาวิทยาลัย วาระการดำรงตำแหน่งของผู้บริหารและกรรมการชุดต่าง ๆ',
+                            'url' => '#',
+                            'visits' => 1800,
+                        ],
+                    ],
+                ],
+                [
+                    'key' => 'public-information',
+                    'title' => 'ข้อมูลสาธารณะและนโยบาย',
+                    'icon' => 'open-data',
+                    'theme' => 'orange',
+                    'all_url' => '#',
+                    'items' => [
+                        [
+                            'key' => 'open-data',
+                            'title' => 'การเปิดเผยข้อมูลสาธารณะ OPEN DATA 2026',
+                            'url' => '#',
+                            'visits' => 12700,
+                        ],
+                        [
+                            'key' => 'pdpa',
+                            'title' => 'ประกาศมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา นโยบายคุ้มครองข้อมูลส่วนบุคคล',
+                            'url' => '#',
+                            'visits' => 4000,
+                        ],
+                    ],
+                ],
+                [
+                    'key' => 'sustainability',
+                    'title' => 'คุณธรรมและความยั่งยืน',
+                    'icon' => 'sdgs',
+                    'theme' => 'green',
+                    'all_url' => '#',
+                    'items' => [
+                        [
+                            'key' => 'ita',
+                            'title' => 'ITA รายงานองค์กรคุณธรรม',
+                            'url' => '#',
+                            'visits' => 3100,
+                        ],
+                        [
+                            'key' => 'u2t',
+                            'title' => 'โครงการยกระดับเศรษฐกิจและสังคมรายตำบลแบบบูรณาการ U2T',
+                            'url' => '#',
+                            'visits' => 2300,
+                        ],
+                        [
+                            'key' => 'sdgs',
+                            'title' => 'การขับเคลื่อนเป้าหมายการพัฒนาที่ยั่งยืน ARU SDGs',
+                            'url' => '#',
+                            'visits' => 3600,
+                        ],
+                    ],
+                ],
+                [
+                    'key' => 'law-and-personnel',
+                    'title' => 'กฎหมายและบุคลากร',
+                    'icon' => 'hr',
+                    'theme' => 'purple',
+                    'all_url' => '#',
+                    'items' => [
+                        [
+                            'key' => 'law',
+                            'title' => 'กฎหมายที่เกี่ยวข้อง งานทรัพยากรบุคคล กองกลาง สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 2200,
+                        ],
+                        [
+                            'key' => 'hr',
+                            'title' => 'งานทรัพยากรบุคคล กองกลาง สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 5400,
+                        ],
+                    ],
+                ],
+                [
+                    'key' => 'support-units',
+                    'title' => 'หน่วยงานสนับสนุน',
+                    'icon' => 'building',
+                    'theme' => 'blue',
+                    'all_url' => '#',
+                    'items' => [
+                        [
+                            'key' => 'student-development',
+                            'title' => 'กองพัฒนานักศึกษา สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 3200,
+                        ],
+                        [
+                            'key' => 'planning',
+                            'title' => 'กองนโยบายและแผน สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 2500,
+                        ],
+                        [
+                            'key' => 'procurement',
+                            'title' => 'งานพัสดุ กองกลาง สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 2800,
+                        ],
+                        [
+                            'key' => 'education-services',
+                            'title' => 'กองบริการการศึกษา สำนักงานอธิการบดี',
+                            'url' => '#',
+                            'visits' => 4100,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
     @endphp
 
     @include('webaru_2026.sections.carousel', [
@@ -326,30 +523,6 @@
         'quickServices' => $quickServices,
         'interval' => 6000,
     ])
-
-    {{-- =========================================================
-        ANNOUNCEMENT
-    ========================================================== --}}
-    <section class="border-b border-aru-border/40 bg-white py-5 sm:py-6">
-        <div class="webaru-container">
-            {{-- <div
-                class="flex min-h-16 items-center gap-4 rounded-2xl bg-gradient-to-r from-[#8E1420] via-aru-primary to-[#B21B2B] px-4 text-white shadow-[0_12px_30px_rgba(142,20,32,0.18)] sm:px-5 lg:px-6">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-lg"
-                    aria-hidden="true">📢</span>
-                <strong class="shrink-0 text-sm text-aru-gold sm:text-base">ประกาศสำคัญ</strong>
-                <span class="hidden h-7 w-px bg-white/25 sm:block"></span>
-                <a href="#"
-                    class="min-w-0 flex-1 truncate text-xs text-white/85 transition hover:text-white sm:text-sm">
-                    ประกาศมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา เรื่อง การรับสมัครนักศึกษาภาคปกติ ประจำปีการศึกษา 2569
-                </a>
-                <a href="#"
-                    class="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold transition hover:bg-white/10 sm:text-sm">
-                    ดูทั้งหมด <span aria-hidden="true">→</span>
-                </a>
-            </div> --}}
-        </div>
-    </section>
-
 
     {{-- =========================================================
         ADMISSION
@@ -398,11 +571,15 @@
         'allUrl' => '#',
     ])
 
+    {{-- =========================================================
+        QUICK LINKS
+    ========================================================== --}}
+    @include('webaru_2026.sections.quick_link', $quickLinks)
 
     {{-- =========================================================
         FACULTIES
     ========================================================== --}}
-    <section id="faculties" class="border-y border-aru-border/50 bg-white py-14 sm:py-16 lg:py-20">
+    {{-- <section id="faculties" class="border-y border-aru-border/50 bg-white py-14 sm:py-16 lg:py-20">
         <div class="webaru-container">
             <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-12">
                 <div>
@@ -432,13 +609,13 @@
                 @endforeach
             </div>
         </div>
-    </section>
+    </section> --}}
 
 
     {{-- =========================================================
         STATISTICS
     ========================================================== --}}
-    <section class="bg-[#F8F4EE] py-10 sm:py-12 lg:py-14">
+    {{-- <section class="bg-[#F8F4EE] py-10 sm:py-12 lg:py-14">
         <div class="webaru-container">
             <div
                 class="grid overflow-hidden rounded-[24px] border border-aru-border/60 bg-gradient-to-br from-white to-aru-surface-soft/50 shadow-[0_18px_45px_rgba(39,39,42,0.06)] sm:grid-cols-2 lg:grid-cols-5">
@@ -452,7 +629,7 @@
                 @endforeach
             </div>
         </div>
-    </section>
+    </section> --}}
 
 
 
