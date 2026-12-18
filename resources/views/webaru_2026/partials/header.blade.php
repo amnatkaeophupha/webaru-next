@@ -1,4 +1,4 @@
-<header x-data="{ mobileMenuOpen: false }" @keydown.escape.window="mobileMenuOpen = false"
+<header x-data="{ mobileMenuOpen: false }" @keydown.escape.window="if (mobileMenuOpen) { mobileMenuOpen = false; $refs.mobileToggle.focus() }"
     class="sticky top-0 z-50 border-b border-black/5 bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,0.05)] backdrop-blur-xl">
 
     {{-- Top utility bar --}}
@@ -32,7 +32,7 @@
 
     {{-- Main brand / navigation row --}}
     <div class="bg-white">
-        <div class="webaru-container flex min-h-[82px] items-center gap-5 lg:min-h-[88px] xl:gap-8">
+        <div class="webaru-container flex min-h-[82px] items-center gap-2 lg:min-h-[88px] lg:max-[1100px]:px-3 xl:gap-6">
 
             <a href="{{ route('2026.home') }}" class="flex shrink-0 items-center gap-3.5"
                 aria-label="หน้าแรก มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา">
@@ -40,25 +40,21 @@
                     alt="ตราสัญลักษณ์มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา" class="h-14 w-auto sm:h-[62px]">
 
                 <div class="block min-w-0">
-                    <div class="text-[14px] font-extrabold leading-[1.25] sm:text-[17px] lg:text-lg">
+                    <div class="text-[14px] font-extrabold leading-[1.25] sm:text-[17px] lg:text-lg lg:max-[1100px]:text-[14px]">
                         <span class="block text-aru-muted">มหาวิทยาลัยราชภัฏ</span>
                         <span class="block text-aru-primary">พระนครศรีอยุธยา</span>
                     </div>
                     <div
-                        class="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.035em] text-aru-muted/80 sm:block lg:text-[10px]">
+                        class="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.035em] text-aru-muted/80 sm:block lg:hidden 2xl:block 2xl:text-[10px]">
                         Phranakhon Si Ayutthaya Rajabhat University
                     </div>
                 </div>
             </a>
 
-            <div class="ml-auto flex min-w-0 flex-1 justify-end lg:ml-4 xl:ml-8">
-                @include('webaru_2026.partials.navigation')
-            </div>
-
             <button type="button"
                 class="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-aru-border bg-white text-aru-text shadow-sm transition hover:border-aru-primary hover:text-aru-primary lg:hidden"
                 @click="mobileMenuOpen = !mobileMenuOpen" :aria-expanded="mobileMenuOpen.toString()"
-                aria-controls="mobile-navigation" aria-label="เปิดหรือปิดเมนูหลัก">
+                x-ref="mobileToggle" aria-controls="mobile-navigation" aria-label="เปิดหรือปิดเมนูหลัก">
 
                 <svg x-show="!mobileMenuOpen" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2" aria-hidden="true">
@@ -70,6 +66,8 @@
                     <path d="M6 6l12 12M18 6 6 18" />
                 </svg>
             </button>
+
+            @include('webaru_2026.partials.navigation')
         </div>
     </div>
 </header>

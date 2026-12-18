@@ -1,27 +1,4 @@
 @php
-
-    /*
-    |--------------------------------------------------------------------------
-    | ARU Main Navigation
-    |--------------------------------------------------------------------------
-    |
-    | ปรับจากเมนูเว็บไซต์เดิม
-    |
-    | Desktop:
-    |   - Level 1 = Main Navigation
-    |   - Dropdown = Mega Menu
-    |
-    | Mobile:
-    |   - Level 1 = Accordion
-    |   - Level 2/3 = Nested Accordion
-    |
-    | หมายเหตุ:
-    |   - หน้าแรกใช้ url('/') เพื่อกลับหน้า Laravel ปัจจุบัน
-    |   - URL อื่นคงตามเว็บไซต์เดิม
-    |   - new_tab => true ใช้กับรายการที่เว็บไซต์เดิมกำหนด target="_blank"
-    |
-    */
-
     $menus = [
         /*
         |--------------------------------------------------------------------------
@@ -31,7 +8,6 @@
         [
             'label' => 'หน้าแรก',
             'url' => route('2026.home'),
-            'pattern' => '/',
         ],
 
         /*
@@ -43,7 +19,6 @@
         [
             'label' => 'เกี่ยวกับมหาวิทยาลัย',
             'pattern' => 'about*',
-            'layout' => 'standard',
 
             'children' => [
                 [
@@ -135,7 +110,6 @@
         [
             'label' => 'หน่วยงาน',
             'pattern' => 'organizations*',
-            'layout' => 'grouped',
 
             'children' => [
                 /*
@@ -365,7 +339,6 @@
         [
             'label' => 'บริการมหาวิทยาลัย',
             'pattern' => 'services*',
-            'layout' => 'grouped',
 
             'children' => [
                 /*
@@ -495,7 +468,6 @@
         [
             'label' => 'รายงานผลการดำเนินงาน',
             'pattern' => 'report-aru*',
-            'layout' => 'dropdown',
 
             'children' => [
                 [
@@ -520,7 +492,6 @@
         [
             'label' => 'ITA',
             'pattern' => 'ita*',
-            'layout' => 'dropdown',
 
             'children' => [
                 [
@@ -558,771 +529,54 @@
 
 @endphp
 
-
-
-{{-- =============================================================
-    Desktop Navigation
-============================================================= --}}
-
-<nav class="ml-auto hidden self-stretch lg:flex" aria-label="เมนูหลัก">
-
-    <div class="flex h-full items-stretch">
-
-
-        @foreach ($menus as $menu)
-
+<nav id="mobile-navigation" aria-label="เมนูหลัก" x-cloak
+    x-data="{ activeMenu: null, pinned: false }"
+    :class="{ 'hidden': !mobileMenuOpen }"
+    x-effect="if (!mobileMenuOpen) activeMenu = null"
+    @click.outside="if (!$refs.mobileToggle.contains($event.target)) { mobileMenuOpen = false; activeMenu = null }"
+    @focusout="if ($event.relatedTarget && !$el.contains($event.relatedTarget) && !$refs.mobileToggle.contains($event.relatedTarget)) { mobileMenuOpen = false; activeMenu = null }"
+    class="absolute inset-x-0 top-full ml-auto max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain bg-white p-4 shadow-lg lg:static lg:flex lg:max-h-none lg:items-stretch lg:self-stretch lg:overflow-visible lg:p-0 lg:shadow-none">
+    <ul class="space-y-1 lg:space-y-0 lg:flex lg:items-stretch lg:whitespace-nowrap text-sm lg:text-[13px] xl:text-sm">
+        @foreach ($menus as $index => $menu)
             @php
-
-                $children = $menu['children'] ?? [];
-                $hasChildren = count($children) > 0;
-
-                $active = false;
-
-                if (($menu['pattern'] ?? null) === '/') {
-                    $active = request()->is('/');
-                } elseif (!empty($menu['pattern'])) {
-                    $active = request()->is($menu['pattern']);
-                }
-
-                $layout = $menu['layout'] ?? 'standard';
-
+                $triggerClass = 'flex min-h-11 w-full items-center gap-3 rounded-lg px-4 py-3 font-medium transition-colors hover:bg-aru-primary/5 hover:text-aru-primary focus-visible:outline-aru-primary lg:gap-1.5 lg:px-3 lg:py-2 xl:px-4';
             @endphp
-
-
-
-            {{-- =====================================================
-                    Level 1: มี Mega Menu
-                ====================================================== --}}
-
-            @if ($hasChildren)
-                <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @focusin="open = true"
-                    @focusout="
-                            if (!$el.contains($event.relatedTarget)) {
-                                open = false
-                            }
-                        "
-                    @keydown.escape.window="open = false" @click.outside="open = false" @class([
-                        'flex shrink-0 items-stretch',
-                        'relative' => $layout === 'dropdown',
-                        'static' => $layout !== 'dropdown',
-                    ])>
-
-
-                    <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-haspopup="true"
-                        @class([
-                            'flex h-full items-center justify-center whitespace-nowrap border-b-2 px-3 text-[13px] font-medium transition-colors duration-150 xl:px-4 xl:text-sm',
-                        
-                            'border-aru-primary text-aru-primary' => $active,
-                        
-                            'border-transparent text-aru-text hover:text-aru-primary' => !$active,
-                        ])>
-
-                        <span>
-                            {{ $menu['label'] }}
-                        </span>
-
-
-                        <svg class="ml-1.5 h-3.5 w-3.5 shrink-0 transition-transform duration-200"
-                            :class="{
-                                'rotate-180': open
-                            }"
-                            viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-
-                            <path fill-rule="evenodd"
-                                d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.51a.75.75 0 0 1-1.08 0l-4.25-4.51a.75.75 0 0 1 .02-1.06Z"
-                                clip-rule="evenodd" />
-
-                        </svg>
-
-                    </button>
-
-
-
-                    {{-- =================================================
-                            Mega Menu
-                        ================================================== --}}
-
-                    <div x-cloak x-show="open" x-transition:enter="transition ease-out duration-200"
-                        x-transition:enter-start="opacity-0 -translate-y-2"
-                        x-transition:enter-end="opacity-100 translate-y-0"
-                        x-transition:leave="transition ease-in duration-150"
-                        x-transition:leave-start="opacity-100 translate-y-0"
-                        x-transition:leave-end="opacity-0 -translate-y-2" @class([
-                            'absolute top-full z-50',
-                            'right-0 w-80' => $layout === 'dropdown',
-                            'left-0 right-0' => $layout !== 'dropdown',
-                        ])>
-
-                        <div class="pt-1">
-
-                            <div
-                                class="overflow-hidden
-                                           rounded-b-2xl
-                                           border border-slate-200
-                                           bg-white
-                                           text-aru-text
-                                           shadow-2xl">
-
-
-                                {{-- -------------------------------------
-                                        Mega Menu Header
-                                    -------------------------------------- --}}
-
-                                @if ($layout !== 'dropdown')
-                                    <div
-                                        class="flex items-center justify-between
-                                               border-b border-slate-200
-                                               bg-slate-50
-                                               px-6 py-4">
-
-                                        <div>
-
-                                            <div
-                                                class="text-xs font-semibold
-                                                       uppercase tracking-wider
-                                                       text-aru-gold-dark">
-                                                ARU NAVIGATION
-                                            </div>
-
-
-                                            <div
-                                                class="mt-1 text-lg font-bold
-                                                       text-aru-primary">
-                                                {{ $menu['label'] }}
-                                            </div>
-
-                                        </div>
-
-
-                                        <div class="hidden text-sm text-slate-500 xl:block">
-                                            มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา
-                                        </div>
-
-                                    </div>
-                                @endif
-
-
-
-                                {{-- -------------------------------------
-                                        Grouped Mega Menu
-                                        หน่วยงาน / บริการมหาวิทยาลัย
-                                    -------------------------------------- --}}
-
-                                @if ($layout === 'grouped')
-                                    <div class="p-6">
-
-                                        <div
-                                            class="grid grid-cols-2
-                                                       gap-x-8 gap-y-8
-                                                       xl:grid-cols-4">
-
-                                            @foreach ($children as $group)
-                                                <section>
-
-                                                    <h3
-                                                        class="mb-3
-                                                                   border-b border-slate-200
-                                                                   pb-3
-                                                                   text-sm font-bold
-                                                                   text-aru-primary">
-                                                        {{ $group['label'] }}
-                                                    </h3>
-
-
-                                                    <div class="space-y-1">
-
-                                                        @foreach ($group['children'] ?? [] as $child)
-                                                            <a href="{{ $child['url'] }}"
-                                                                @if ($child['new_tab'] ?? false) target="_blank"
-                                                                        rel="noopener noreferrer" @endif
-                                                                class="group/item
-                                                                           flex items-start gap-2
-                                                                           rounded-lg
-                                                                           px-3 py-2
-                                                                           text-sm leading-6
-                                                                           text-slate-600
-                                                                           transition-colors
-                                                                           duration-150
-                                                                           hover:bg-aru-surface-soft
-                                                                           hover:text-aru-primary">
-
-                                                                <svg class="mt-[5px]
-                                                                               h-3.5 w-3.5
-                                                                               shrink-0
-                                                                               text-slate-300
-                                                                               transition
-                                                                               group-hover/item:text-aru-gold-dark"
-                                                                    viewBox="0 0 20 20" fill="currentColor"
-                                                                    aria-hidden="true">
-
-                                                                    <path fill-rule="evenodd"
-                                                                        d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.168 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.51 4.25a.75.75 0 0 1 0 1.08l-4.51 4.25a.75.75 0 0 1-1.06-.02Z"
-                                                                        clip-rule="evenodd" />
-
-                                                                </svg>
-
-
-                                                                <span>
-                                                                    {{ $child['label'] }}
-                                                                </span>
-
-                                                            </a>
-                                                        @endforeach
-
-                                                    </div>
-
-                                                </section>
-                                            @endforeach
-
-                                        </div>
-
-                                    </div>
-
-
-
-                                    {{-- -------------------------------------
-                                        Standard Mega Menu
-                                        เกี่ยวกับมหาวิทยาลัย
-                                    -------------------------------------- --}}
-                                @else
-                                    <div class="p-6">
-
-                                        <div
-                                            class="grid gap-3 {{ $layout === 'dropdown' ? 'grid-cols-1' : 'grid-cols-2 xl:grid-cols-3' }}">
-
-                                            @foreach ($children as $child)
-                                                @php
-                                                    $subChildren = $child['children'] ?? [];
-                                                    $hasSubChildren = count($subChildren) > 0;
-                                                @endphp
-
-
-                                                @if ($hasSubChildren)
-                                                    <section
-                                                        class="rounded-xl
-                                                                   border border-slate-200
-                                                                   bg-slate-50
-                                                                   p-4">
-
-                                                        <h3
-                                                            class="mb-3
-                                                                       text-sm font-bold
-                                                                       text-aru-primary">
-                                                            {{ $child['label'] }}
-                                                        </h3>
-
-
-                                                        <div class="space-y-1">
-
-                                                            @foreach ($subChildren as $subChild)
-                                                                <a href="{{ $subChild['url'] }}"
-                                                                    @if ($subChild['new_tab'] ?? false) target="_blank"
-                                                                            rel="noopener noreferrer" @endif
-                                                                    class="flex items-start gap-2
-                                                                               rounded-lg
-                                                                               px-3 py-2
-                                                                               text-sm leading-6
-                                                                               text-slate-600
-                                                                               transition
-                                                                               hover:bg-white
-                                                                               hover:text-aru-primary">
-
-                                                                    <svg class="mt-[5px]
-                                                                                   h-3.5 w-3.5
-                                                                                   shrink-0
-                                                                                   text-aru-gold-dark"
-                                                                        viewBox="0 0 20 20" fill="currentColor"
-                                                                        aria-hidden="true">
-
-                                                                        <path fill-rule="evenodd"
-                                                                            d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.168 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.51 4.25a.75.75 0 0 1 0 1.08l-4.51 4.25a.75.75 0 0 1-1.06-.02Z"
-                                                                            clip-rule="evenodd" />
-
-                                                                    </svg>
-
-
-                                                                    <span>
-                                                                        {{ $subChild['label'] }}
-                                                                    </span>
-
-                                                                </a>
-                                                            @endforeach
-
-                                                        </div>
-
-                                                    </section>
-                                                @else
-                                                    <a href="{{ $child['url'] }}"
-                                                        @if ($child['new_tab'] ?? false) target="_blank"
-                                                                rel="noopener noreferrer" @endif
-                                                        class="group/item
-                                                                   flex min-h-14
-                                                                   items-center gap-3
-                                                                   rounded-xl
-                                                                   border border-slate-200
-                                                                   bg-white
-                                                                   px-4 py-3
-                                                                   text-sm
-                                                                   font-medium
-                                                                   leading-6
-                                                                   text-slate-700
-                                                                   transition
-                                                                   hover:border-aru-gold
-                                                                   hover:bg-aru-surface-soft
-                                                                   hover:text-aru-primary">
-
-                                                        <span
-                                                            class="flex h-8 w-8
-                                                                       shrink-0
-                                                                       items-center
-                                                                       justify-center
-                                                                       rounded-lg
-                                                                       bg-aru-primary/5
-                                                                       text-aru-primary
-                                                                       transition
-                                                                       group-hover/item:bg-aru-primary
-                                                                       group-hover/item:text-white">
-
-                                                            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"
-                                                                aria-hidden="true">
-
-                                                                <path fill-rule="evenodd"
-                                                                    d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.168 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.51 4.25a.75.75 0 0 1 0 1.08l-4.51 4.25a.75.75 0 0 1-1.06-.02Z"
-                                                                    clip-rule="evenodd" />
-
-                                                            </svg>
-
-                                                        </span>
-
-
-                                                        <span>
-                                                            {{ $child['label'] }}
-                                                        </span>
-
-                                                    </a>
-                                                @endif
-                                            @endforeach
-
-                                        </div>
-
-                                    </div>
-                                @endif
-
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-                {{-- =====================================================
-                    Level 1: Link ปกติ
-                ====================================================== --}}
-            @else
-                <a href="{{ $menu['url'] }}"
-                    @if ($menu['new_tab'] ?? false) target="_blank"
-                            rel="noopener noreferrer" @endif
-                    @class([
-                        'flex h-full shrink-0 items-center justify-center whitespace-nowrap border-b-2 px-3 text-[13px] font-medium transition-colors duration-150 xl:px-4 xl:text-sm',
-                    
-                        'border-aru-primary text-aru-primary' => $active,
-                    
-                        'border-transparent text-aru-text hover:text-aru-primary' => !$active,
-                    ]) @if ($active) aria-current="page" @endif>
-
-                    {{ $menu['label'] }}
-
-                </a>
-            @endif
-
-
-        @endforeach
-
-
-    </div>
-
-</nav>
-
-
-
-
-
-{{-- =============================================================
-    Mobile Navigation
-============================================================= --}}
-
-<nav id="mobile-navigation" x-cloak x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200"
-    x-transition:enter-start="-translate-y-2 opacity-0" x-transition:enter-end="translate-y-0 opacity-100"
-    x-transition:leave="transition ease-in duration-150" x-transition:leave-start="translate-y-0 opacity-100"
-    x-transition:leave-end="-translate-y-2 opacity-0" @click.outside="mobileMenuOpen = false"
-    class="absolute left-0 right-0 top-full z-50
-           border-b border-slate-200
-           bg-white
-           shadow-lg
-           lg:hidden"
-    aria-label="เมนูมือถือ">
-
-    <div x-data="{ openMenu: null }"
-        class="webaru-container
-               max-h-[calc(100vh-90px)]
-               overflow-y-auto
-               py-4">
-
-
-        {{-- =========================================================
-            Main Menu
-        ========================================================== --}}
-
-        <div class="space-y-1">
-
-
-            @foreach ($menus as $menu)
-                @php
-
-                    $children = $menu['children'] ?? [];
-                    $hasChildren = count($children) > 0;
-
-                    $active = false;
-
-                    if (($menu['pattern'] ?? null) === '/') {
-                        $active = request()->is('/');
-                    } elseif (!empty($menu['pattern'])) {
-                        $active = request()->is($menu['pattern']);
-                    }
-
-                    $menuKey = 'menu-' . $loop->index;
-
-                @endphp
-
-
-
-                {{-- =================================================
-                    Level 1 มี Children
-                ================================================== --}}
-
-                @if ($hasChildren)
-                    <div class="rounded-xl">
-
-                        <button type="button"
-                            @click="
-                                openMenu =
-                                    openMenu === '{{ $menuKey }}'
-                                        ? null
-                                        : '{{ $menuKey }}'
-                            "
-                            :aria-expanded="(openMenu === '{{ $menuKey }}').toString()"
-                            @class([
-                                'flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left text-sm transition-colors duration-150 hover:bg-aru-surface-soft hover:text-aru-primary',
-                            
-                                'bg-aru-primary/10 font-semibold text-aru-primary' => $active,
-                            
-                                'text-slate-700' => !$active,
-                            ])>
-
-                            <span>
-                                {{ $menu['label'] }}
-                            </span>
-
-
-                            <svg class="h-4 w-4
-                                       shrink-0
-                                       transition-transform
-                                       duration-200"
-                                :class="{
-                                    'rotate-180': openMenu === '{{ $menuKey }}'
-                                }"
-                                viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-
-                                <path fill-rule="evenodd"
-                                    d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.51a.75.75 0 0 1-1.08 0l-4.25-4.51a.75.75 0 0 1 .02-1.06Z"
-                                    clip-rule="evenodd" />
-
-                            </svg>
-
-                        </button>
-
-
-
-                        {{-- =========================================
-                            Level 2
-                        ========================================== --}}
-
-                        <div x-cloak
-                            x-show="
-                                openMenu === '{{ $menuKey }}'
-                            "
-                            x-transition:enter="transition ease-out duration-200"
-                            x-transition:enter-start="opacity-0 -translate-y-1"
-                            x-transition:enter-end="opacity-100 translate-y-0"
-                            x-transition:leave="transition ease-in duration-150"
-                            x-transition:leave-start="opacity-100 translate-y-0"
-                            x-transition:leave-end="opacity-0 -translate-y-1" class="mt-2 space-y-2 pl-3">
-
-
-                            @foreach ($children as $child)
-                                @php
-
-                                    $subChildren = $child['children'] ?? [];
-                                    $hasSubChildren = count($subChildren) > 0;
-
-                                @endphp
-
-
-
-                                {{-- =================================
-                                    Level 2 มี Level 3
-                                ================================== --}}
-
-                                @if ($hasSubChildren)
-                                    <div x-data="{ subOpen: false }"
-                                        class="overflow-hidden
-                                               rounded-xl
-                                               border border-slate-200
-                                               bg-slate-50">
-
-                                        <button type="button" @click="subOpen = !subOpen"
-                                            :aria-expanded="subOpen.toString()"
-                                            class="flex w-full
-                                                   items-center
-                                                   justify-between
-                                                   gap-3
-                                                   px-4 py-3
-                                                   text-left
-                                                   text-sm
-                                                   font-semibold
-                                                   text-slate-700
-                                                   transition
-                                                   hover:bg-slate-100
-                                                   hover:text-aru-primary">
-
-                                            <span>
-                                                {{ $child['label'] }}
-                                            </span>
-
-
-                                            <svg class="h-4 w-4
-                                                       shrink-0
-                                                       text-slate-400
-                                                       transition-transform
-                                                       duration-200"
-                                                :class="{
-                                                    'rotate-180': subOpen
-                                                }"
-                                                viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-
-                                                <path fill-rule="evenodd"
-                                                    d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.51a.75.75 0 0 1-1.08 0l-4.25-4.51a.75.75 0 0 1 .02-1.06Z"
-                                                    clip-rule="evenodd" />
-
-                                            </svg>
-
-                                        </button>
-
-
-
-                                        {{-- Level 3 --}}
-                                        <div x-cloak x-show="subOpen" x-transition
-                                            class="border-t
-                                                   border-slate-200
-                                                   bg-white
-                                                   p-2">
-
-                                            <div class="space-y-1">
-
-                                                @foreach ($subChildren as $subChild)
-                                                    <a href="{{ $subChild['url'] }}"
-                                                        @if ($subChild['new_tab'] ?? false) target="_blank"
-                                                            rel="noopener noreferrer" @endif
-                                                        @click="mobileMenuOpen = false"
-                                                        class="flex
-                                                               items-start
-                                                               gap-2
-                                                               rounded-lg
-                                                               px-3 py-2.5
-                                                               text-sm
-                                                               leading-6
-                                                               text-slate-600
-                                                               transition
-                                                               hover:bg-aru-surface-soft
-                                                               hover:text-aru-primary">
-
-                                                        <svg class="mt-[5px]
-                                                                   h-3.5 w-3.5
-                                                                   shrink-0
-                                                                   text-aru-gold-dark"
-                                                            viewBox="0 0 20 20" fill="currentColor"
-                                                            aria-hidden="true">
-
-                                                            <path fill-rule="evenodd"
-                                                                d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.168 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.51 4.25a.75.75 0 0 1 0 1.08l-4.51 4.25a.75.75 0 0 1-1.06-.02Z"
-                                                                clip-rule="evenodd" />
-
-                                                        </svg>
-
-
-                                                        <span>
-                                                            {{ $subChild['label'] }}
-                                                        </span>
-
-                                                    </a>
-                                                @endforeach
-
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-
-
-                                    {{-- =================================
-                                    Level 2 Link ปกติ
-                                ================================== --}}
-                                @else
-                                    <a href="{{ $child['url'] }}"
-                                        @if ($child['new_tab'] ?? false) target="_blank"
-                                            rel="noopener noreferrer" @endif
-                                        @click="mobileMenuOpen = false"
-                                        class="flex
-                                               items-start
-                                               gap-2
-                                               rounded-xl
-                                               border border-slate-200
-                                               bg-white
-                                               px-4 py-3
-                                               text-sm
-                                               leading-6
-                                               text-slate-600
-                                               transition
-                                               hover:border-aru-gold
-                                               hover:bg-aru-surface-soft
-                                               hover:text-aru-primary">
-
-                                        <svg class="mt-[5px]
-                                                   h-3.5 w-3.5
-                                                   shrink-0
-                                                   text-aru-gold-dark"
-                                            viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-
-                                            <path fill-rule="evenodd"
-                                                d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.168 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.51 4.25a.75.75 0 0 1 0 1.08l-4.51 4.25a.75.75 0 0 1-1.06-.02Z"
-                                                clip-rule="evenodd" />
-
-                                        </svg>
-
-
-                                        <span>
-                                            {{ $child['label'] }}
-                                        </span>
-
-                                    </a>
-                                @endif
-                            @endforeach
-
-
-                        </div>
-
-                    </div>
-
-
-
-                    {{-- =================================================
-                    Level 1 Link ปกติ
-                ================================================== --}}
-                @else
-                    <a href="{{ $menu['url'] }}"
-                        @if ($menu['new_tab'] ?? false) target="_blank"
-                            rel="noopener noreferrer" @endif
-                        @click="mobileMenuOpen = false" @class([
-                            'flex w-full items-center rounded-xl px-4 py-3 text-sm transition-colors duration-150 hover:bg-aru-surface-soft hover:text-aru-primary',
-                        
-                            'bg-aru-primary/10 font-semibold text-aru-primary' => $active,
-                        
-                            'text-slate-700' => !$active,
-                        ])
-                        @if ($active) aria-current="page" @endif>
-
+            @if (empty($menu['children']))
+                <li class="flex items-center">
+                    <a href="{{ $menu['url'] }}" @if ($menu['new_tab'] ?? false) target="_blank" rel="noopener noreferrer" @endif
+                        @if ($loop->first && request()->routeIs('2026.home')) aria-current="page" @endif
+                        class="{{ $triggerClass }} aria-[current=page]:bg-aru-primary/5 aria-[current=page]:text-aru-primary">
                         {{ $menu['label'] }}
-
                     </a>
-                @endif
-            @endforeach
-
-
-        </div>
-
-
-
-        {{-- =========================================================
-            Language
-        ========================================================== --}}
-
-        <div
-            class="mt-5
-                   flex items-center
-                   justify-between
-                   border-t border-slate-200
-                   pt-4">
-
-            <span class="text-sm text-slate-500">
-                ภาษา
-            </span>
-
-
-            <div class="flex items-center gap-2">
-
-                <a href="#"
-                    class="rounded-lg
-                           bg-aru-primary
-                           px-3 py-2
-                           text-xs font-semibold
-                           text-white">
-                    TH
-                </a>
-
-
-                <a href="#"
-                    class="rounded-lg
-                           border border-slate-200
-                           px-3 py-2
-                           text-xs font-semibold
-                           text-slate-600
-                           transition
-                           hover:border-aru-primary
-                           hover:text-aru-primary">
-                    EN
-                </a>
-
-            </div>
-
-        </div>
-
-
-
-        {{-- =========================================================
-            Mobile Call To Action
-        ========================================================== --}}
-
-        <a href="https://www.aru.ac.th/enroll_aru/"
-            class="mt-5
-                   flex w-full
-                   items-center
-                   justify-center
-                   rounded-xl
-                   bg-aru-primary
-                   px-4 py-3
-                   text-sm font-semibold
-                   text-white
-                   transition
-                   hover:bg-aru-primary-dark">
-            สมัครเรียน
-        </a>
-
-
-    </div>
-
+                </li>
+            @else
+                <li class="relative lg:flex lg:items-center" x-data="{ index: {{ $index }} }"
+                    @pointerenter="if ($event.pointerType === 'mouse' && $refs.mobileToggle.offsetWidth === 0 && activeMenu !== index) { activeMenu = index; pinned = false }"
+                    @pointerleave="if ($event.pointerType === 'mouse' && activeMenu === index && !pinned) activeMenu = null"
+                    @focusout="if ($event.relatedTarget && !$el.contains($event.relatedTarget) && activeMenu === index) activeMenu = null"
+                    @keydown.escape="if (activeMenu === index) { $event.stopPropagation(); activeMenu = null; $refs.trigger.focus() }">
+                    <button type="button" x-ref="trigger" aria-controls="menu-{{ $index }}"
+                        :aria-expanded="(activeMenu === index).toString()"
+                        @click="activeMenu = activeMenu === index && pinned ? null : index; pinned = true"
+                        class="{{ $triggerClass }} justify-between aria-expanded:bg-aru-primary/5 aria-expanded:text-aru-primary">
+                        {{ $menu['label'] }}
+                        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+                            class="size-4 shrink-0 lg:size-3.5 transition-transform motion-reduce:transition-none" :class="{ 'rotate-180': activeMenu === index }">
+                            <path d="m3 6 5 5 5-5" />
+                        </svg>
+                    </button>
+                    <div id="menu-{{ $index }}" x-show="activeMenu === index" x-transition:enter.opacity.duration.150ms
+                        x-data="{ alignPanel() {
+                            const available = document.documentElement.clientWidth - $el.parentElement.getBoundingClientRect().left - 12
+                            $el.style.left = Math.min(0, available - $el.offsetWidth) + 'px'
+                        } }"
+                        x-effect="if (activeMenu === index) $nextTick(() => alignPanel())"
+                        @resize.window="if (activeMenu === index) alignPanel()"
+                        class="whitespace-normal lg:absolute lg:top-full lg:max-h-[calc(100dvh-9rem)] lg:w-96 lg:overflow-y-auto lg:overscroll-contain lg:rounded-b-xl lg:border lg:border-aru-border lg:border-t-2 lg:border-t-aru-primary lg:bg-white lg:p-3 lg:shadow-xl">
+                        @include('webaru_2026.partials.navigation_tree', ['items' => $menu['children'], 'branch' => "menu-$index"])
+                    </div>
+                </li>
+            @endif
+        @endforeach
+    </ul>
 </nav>

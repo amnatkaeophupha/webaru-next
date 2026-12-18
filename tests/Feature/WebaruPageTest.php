@@ -1,5 +1,6 @@
 <?php
 
+use Dom\HTMLDocument;
 use Illuminate\Support\Facades\Vite;
 
 test('the WebARU home page renders the responsive hero carousel', function () {
@@ -86,5 +87,21 @@ test('the Hero artwork uses the expected dimensions and file budgets', function 
             ->and($width)->toBe($expected['width'])
             ->and($height)->toBe($expected['height'])
             ->and(filesize($path))->toBeLessThan($expected['max_kilobytes'] * 1024);
+    }
+});
+
+test('WebARU navigation preserves the three menu levels and external links', function () {
+    $response = $this->get(route('2026.home'))->assertSuccessful();
+    $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR, 'UTF-8');
+    $menu = $document->querySelector('nav#mobile-navigation');
+
+    expect($menu->firstElementChild->childElementCount)->toBe(7)
+        ->and($menu->querySelector('a[aria-current="page"]')->getAttribute('href'))->toBe(route('2026.home'))
+        ->and($menu->querySelectorAll('a')->length)->toBe(61)
+        ->and($menu->querySelectorAll('a[target="_blank"][rel="noopener noreferrer"]')->length)->toBe(60)
+        ->and(trim($menu->querySelector('ul ul ul a[href="https://www.aru.ac.th/edu"]')->textContent))->toBe('คณะครุศาสตร์');
+
+    foreach ($menu->querySelectorAll('button[aria-controls]') as $button) {
+        expect($menu->querySelectorAll('#'.$button->getAttribute('aria-controls'))->length)->toBe(1);
     }
 });
