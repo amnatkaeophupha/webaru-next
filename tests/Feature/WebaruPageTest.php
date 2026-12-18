@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Vite;
+
 test('the WebARU home page renders the responsive hero carousel', function () {
     $response = $this->get(route('2026.home'));
 
@@ -43,17 +45,17 @@ test('the WebARU footer formats a supplied visitor count', function () {
 test('the root and WebARU pages load independent Vite entries', function () {
     $this->get('/')
         ->assertSuccessful()
-        ->assertSee('resources/css/app.css', false)
-        ->assertSee('resources/js/app.js', false)
-        ->assertDontSee('resources/css/webaru_2026.css', false)
-        ->assertDontSee('resources/js/webaru_2026.js', false);
+        ->assertSee(Vite::asset('resources/css/app.css'), false)
+        ->assertSee(Vite::asset('resources/js/app.js'), false)
+        ->assertDontSee(Vite::asset('resources/css/webaru_2026.css'), false)
+        ->assertDontSee(Vite::asset('resources/js/webaru_2026.js'), false);
 
     $this->get(route('2026.home'))
         ->assertSuccessful()
-        ->assertSee('resources/css/webaru_2026.css', false)
-        ->assertSee('resources/js/webaru_2026.js', false)
-        ->assertDontSee('resources/css/app.css', false)
-        ->assertDontSee('resources/js/app.js', false);
+        ->assertSee(Vite::asset('resources/css/webaru_2026.css'), false)
+        ->assertSee(Vite::asset('resources/js/webaru_2026.js'), false)
+        ->assertDontSee(Vite::asset('resources/css/app.css'), false)
+        ->assertDontSee(Vite::asset('resources/js/app.js'), false);
 });
 
 test('the Hero carousel JavaScript supports pause states and lifecycle cleanup', function () {
