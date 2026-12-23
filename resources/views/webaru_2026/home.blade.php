@@ -22,12 +22,7 @@
             ],
         ];
 
-        $heroSlides = [
-            ...array_values($heroArtwork),
-            ...array_values($heroArtwork),
-            ...array_values($heroArtwork),
-            $heroArtwork['run'],
-        ];
+        $heroSlides = array_values($heroArtwork);
 
         $quickServices = [
             [

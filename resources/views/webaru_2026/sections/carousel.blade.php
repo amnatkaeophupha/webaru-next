@@ -34,8 +34,8 @@
                         <button type="button" aria-haspopup="dialog" aria-controls="hero-lightbox"
                             :aria-label="'ขยายภาพสไลด์ที่ ' + (active + 1)" @click="openLightbox()"
                             class="absolute inset-0 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-aru-primary">
-                            <span class="absolute top-1 right-1 grid size-11 place-items-center md:top-3 md:right-3">
-                                <svg class="size-8 rounded-full bg-black/45 p-2 text-white ring-1 ring-white/30 backdrop-blur-sm hover:bg-aru-primary md:size-10 md:p-2.5"
+                            <span class="absolute top-1 right-2 grid size-8 place-items-center max-[400px]:size-6 md:top-3 md:right-3 md:size-11">
+                                <svg class="size-8 max-[400px]:size-6 max-[400px]:p-1 rounded-full bg-black/45 p-2 text-white ring-1 ring-white/30 backdrop-blur-sm hover:bg-aru-primary md:size-10 md:p-2.5"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                                     <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
                                 </svg>
@@ -45,66 +45,64 @@
                 </div>
 
                 @if (count($slides) > 1)
-                    <div class="bg-linear-to-r from-aru-primary/10 via-aru-primary/5 to-aru-primary/10 py-1 md:contents">
-                        <div role="group" aria-label="ควบคุมสไลด์"
-                            class="mx-auto flex w-fit max-w-full items-center justify-center rounded-full bg-white/80 px-1 shadow-sm ring-1 ring-inset ring-aru-primary/10 sm:gap-1 sm:px-2 md:contents">
-                            @php
-                                $controlClass = 'grid size-11 shrink-0 place-items-center rounded-full text-aru-primary focus-visible:outline-2 focus-visible:outline-aru-primary md:focus-visible:outline-white [&>svg]:size-8 [&>svg]:rounded-full [&>svg]:bg-white [&>svg]:p-2 [&>svg]:shadow-sm [&>svg]:transition-colors [&>svg]:duration-200 hover:[&>svg]:bg-aru-primary hover:text-white motion-reduce:[&>svg]:transition-none md:text-white md:[&>svg]:bg-white/10 md:hover:[&>svg]:bg-aru-primary';
-                                $arrowClass = 'grid size-11 shrink-0 place-items-center rounded-full text-aru-primary focus-visible:outline-2 focus-visible:outline-aru-primary max-md:hover:text-white max-md:[&>svg]:size-8 max-md:[&>svg]:rounded-full max-md:[&>svg]:bg-white max-md:[&>svg]:p-2 max-md:[&>svg]:shadow-sm max-md:hover:[&>svg]:bg-aru-primary md:absolute md:top-1/2 md:-translate-y-1/2 md:bg-black/25 md:text-white md:shadow-sm md:ring-1 md:ring-inset md:ring-white/30 md:backdrop-blur-[4px] md:hover:bg-aru-primary md:focus-visible:outline-white md:[&>svg]:size-6 transition-colors duration-200 motion-reduce:transition-none';
-                            @endphp
-                            <button type="button" @click="previous()" class="{{ $arrowClass }} md:left-4" aria-label="แสดงสไลด์ก่อนหน้า">
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="m15 5-7 7 7 7" />
-                                </svg>
-                            </button>
+                    <div role="group" aria-label="ควบคุมสไลด์" class="contents">
+                        @php
+                            $controlClass = 'grid size-11 shrink-0 place-items-center rounded-full text-aru-primary focus-visible:outline-2 focus-visible:outline-aru-primary md:focus-visible:outline-white [&>svg]:size-8 [&>svg]:rounded-full [&>svg]:bg-white [&>svg]:p-2 [&>svg]:shadow-sm [&>svg]:transition-colors [&>svg]:duration-200 hover:[&>svg]:bg-aru-primary hover:text-white motion-reduce:[&>svg]:transition-none md:text-white md:[&>svg]:bg-white/10 md:hover:[&>svg]:bg-aru-primary';
+                            $arrowClass = 'absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-white focus-visible:outline-2 focus-visible:outline-white';
+                        $arrowIconClass = 'size-[30px] rounded-full bg-black/20 p-[7px] shadow-sm ring-1 ring-inset ring-white/30 backdrop-blur-[2px] transition-colors duration-200 group-hover:bg-aru-primary motion-reduce:transition-none md:size-11 md:bg-black/25 md:p-2.5 md:backdrop-blur-[4px]';
+                        @endphp
+                        <button type="button" @click="previous()" class="group {{ $arrowClass }} left-px md:left-4" aria-label="แสดงสไลด์ก่อนหน้า">
+                            <svg aria-hidden="true" class="{{ $arrowIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m15 5-7 7 7 7" />
+                            </svg>
+                        </button>
 
-                            <div @class([
-                                'hidden' => !($showSlidePanel ?? true),
-                                'contents md:absolute md:bottom-[8px] md:left-1/2 md:flex md:w-fit md:-translate-x-1/2 md:items-center md:gap-1 md:rounded-full md:bg-black/10 md:px-2 md:shadow-lg md:ring-1 md:ring-inset md:ring-white/25 md:backdrop-blur-[4px]' => $showSlidePanel ?? true,
-                            ])>
-                                <div class="hidden min-[480px]:flex">
-                                    @foreach ($slides as $index => $slide)
-                                        <button type="button" x-cloak
-                                            :class="{
-                                                'max-md:hidden': !isIndicatorVisible({{ $index }}, 5),
-                                                'md:max-lg:hidden': !isIndicatorVisible({{ $index }}, 10),
-                                            }"
-                                            @click="goTo({{ $index }})" aria-label="ไปยังสไลด์ที่ {{ $index + 1 }}"
-                                            :aria-current="active === {{ $index }} ? 'true' : 'false'"
-                                            class="group grid h-11 w-7 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-aru-primary md:focus-visible:outline-white">
-                                            <span aria-hidden="true" class="size-1.5 rounded-full transition-colors duration-200 motion-reduce:transition-none"
-                                                :class="active === {{ $index }} ? 'bg-aru-primary md:bg-aru-gold' : 'bg-aru-primary/40 group-hover:bg-aru-primary md:bg-white/65 md:group-hover:bg-white'"></span>
-                                        </button>
-                                    @endforeach
-                                </div>
-
-                                <span role="status" aria-atomic="true" class="text-center text-xs font-medium whitespace-nowrap text-aru-primary-dark tabular-nums md:text-white md:text-shadow-sm"
-                                    :style="{ minWidth: (String(total).length * 2 + 3) + 'ch' }">
-                                    <span class="sr-only">สไลด์ที่</span>
-                                    <span class="font-semibold text-aru-primary md:text-white" x-text="active + 1">1</span>
-                                    <span aria-hidden="true"> / </span><span class="sr-only">จาก</span>
-                                    {{ count($slides) }}
-                                </span>
-
-                                <button type="button" @click="togglePlay()" :aria-pressed="userPaused.toString()"
-                                    :disabled="reducedMotion" class="{{ $controlClass }} disabled:cursor-not-allowed disabled:opacity-50"
-                                    :aria-label="reducedMotion ? 'ปิดการเล่นอัตโนมัติตามการตั้งค่าลดการเคลื่อนไหว' : (userPaused ? 'เล่นสไลด์อัตโนมัติ' : 'หยุดสไลด์อัตโนมัติ')">
-                                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                                        <g x-show="!userPaused">
-                                            <rect x="6" y="4" width="4" height="16" rx="1" />
-                                            <rect x="14" y="4" width="4" height="16" rx="1" />
-                                        </g>
-                                        <path x-cloak x-show="userPaused" d="M7 4.5v15l12-7.5z" />
-                                    </svg>
-                                </button>
+                        <div @class([
+                            'hidden' => !($showSlidePanel ?? true),
+                            'absolute bottom-1 left-1/2 flex w-fit -translate-x-1/2 items-center gap-1 rounded-full bg-white/80 px-1 md:bottom-[8px] md:bg-black/10 md:px-2 md:shadow-lg md:ring-1 md:ring-inset md:ring-white/25 md:backdrop-blur-[4px]' => $showSlidePanel ?? true,
+                        ])>
+                            <div class="hidden min-[480px]:flex">
+                                @foreach ($slides as $index => $slide)
+                                    <button type="button" x-cloak
+                                        :class="{
+                                            'max-md:hidden': !isIndicatorVisible({{ $index }}, 5),
+                                            'md:max-lg:hidden': !isIndicatorVisible({{ $index }}, 10),
+                                        }"
+                                        @click="goTo({{ $index }})" aria-label="ไปยังสไลด์ที่ {{ $index + 1 }}"
+                                        :aria-current="active === {{ $index }} ? 'true' : 'false'"
+                                        class="group grid h-11 w-7 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-aru-primary md:focus-visible:outline-white">
+                                        <span aria-hidden="true" class="size-1.5 rounded-full transition-colors duration-200 motion-reduce:transition-none"
+                                            :class="active === {{ $index }} ? 'bg-aru-primary md:bg-aru-gold' : 'bg-aru-primary/40 group-hover:bg-aru-primary md:bg-white/65 md:group-hover:bg-white'"></span>
+                                    </button>
+                                @endforeach
                             </div>
 
-                            <button type="button" @click="next()" class="{{ $arrowClass }} md:right-4" aria-label="แสดงสไลด์ถัดไป">
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="m9 5 7 7-7 7" />
+                            <span role="status" aria-atomic="true" class="text-center text-xs font-medium whitespace-nowrap text-aru-primary-dark tabular-nums md:text-white md:text-shadow-sm"
+                                :style="{ minWidth: (String(total).length * 2 + 3) + 'ch' }">
+                                <span class="sr-only">สไลด์ที่</span>
+                                <span class="font-semibold text-aru-primary md:text-white" x-text="active + 1">1</span>
+                                <span aria-hidden="true"> / </span><span class="sr-only">จาก</span>
+                                {{ count($slides) }}
+                            </span>
+
+                            <button type="button" @click="togglePlay()" :aria-pressed="userPaused.toString()"
+                                :disabled="reducedMotion" class="{{ $controlClass }} disabled:cursor-not-allowed disabled:opacity-50"
+                                :aria-label="reducedMotion ? 'ปิดการเล่นอัตโนมัติตามการตั้งค่าลดการเคลื่อนไหว' : (userPaused ? 'เล่นสไลด์อัตโนมัติ' : 'หยุดสไลด์อัตโนมัติ')">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                                    <g x-show="!userPaused">
+                                        <rect x="6" y="4" width="4" height="16" rx="1" />
+                                        <rect x="14" y="4" width="4" height="16" rx="1" />
+                                    </g>
+                                    <path x-cloak x-show="userPaused" d="M7 4.5v15l12-7.5z" />
                                 </svg>
                             </button>
                         </div>
+
+                        <button type="button" @click="next()" class="group {{ $arrowClass }} right-px md:right-4" aria-label="แสดงสไลด์ถัดไป">
+                            <svg aria-hidden="true" class="{{ $arrowIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m9 5 7 7-7 7" />
+                            </svg>
+                        </button>
                     </div>
                 @endif
             </div>

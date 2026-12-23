@@ -18,9 +18,9 @@ test('the WebARU home page renders the responsive hero carousel', function () {
 
     $controls = $document->querySelector('[aria-label="ควบคุมสไลด์"]');
     expect($controls->querySelector('[role="status"]')->parentElement->getAttribute('class'))->toBe('hidden')
-        ->and($controls->querySelectorAll('div.hidden button[aria-label^="ไปยังสไลด์ที่"]')->length)->toBe(10);
+        ->and($controls->querySelectorAll('div.hidden button[aria-label^="ไปยังสไลด์ที่"]')->length)->toBe(3);
 
-    expect($images->length)->toBe(10)
+    expect($images->length)->toBe(3)
         ->and($images[0]->getAttribute('src'))->toBe(asset('images/webaru_2026/hero/slide-01-desktop.webp'))
         ->and($images[0]->getAttribute('fetchpriority'))->toBe('high')
         ->and($images[0]->getAttribute('class'))->toContain('md:object-cover')
@@ -36,10 +36,9 @@ test('the WebARU home page renders the responsive hero carousel', function () {
         ->and($document->querySelectorAll('#hero-lightbox button[aria-label^="เลือกภาพที่"]')->length)->toBe($images->length)
         ->and($document->querySelector('#hero-lightbox button[autofocus]')->getAttribute('aria-label'))->toBe('ปิดภาพขยาย');
 
-    foreach ([3 => 0, 4 => 1, 5 => 2, 6 => 0, 7 => 1, 8 => 2, 9 => 1] as $index => $original) {
-        expect($images[$index]->getAttribute('src'))->toBe($images[$original]->getAttribute('src'))
-            ->and($images[$index]->getAttribute('alt'))->toBe($images[$original]->getAttribute('alt'))
-            ->and($images[$index]->getAttribute('loading'))->toBe('lazy');
+    foreach ($images as $index => $image) {
+        $number = $index + 1;
+        expect($image->parentElement->getAttribute('aria-label'))->toBe("สไลด์ที่ {$number} จาก 3");
     }
 });
 
@@ -77,14 +76,15 @@ test('the hero controller offers slide selection and playback for multiple banne
     foreach (['ก่อนหน้า' => 'md:left-4', 'ถัดไป' => 'md:right-4'] as $label => $position) {
         $arrow = $controls->querySelector('button[aria-label="แสดงสไลด์'.$label.'"]');
         expect($arrow->parentElement->isSameNode($controls))->toBeTrue()
-            ->and($arrow->getAttribute('class'))->toContain($position, 'md:top-1/2', 'md:-translate-y-1/2', 'md:bg-black/25');
+            ->and($arrow->getAttribute('class'))->toContain($position, 'absolute', 'top-1/2', '-translate-y-1/2', 'size-11')
+            ->and($arrow->querySelector('svg')->getAttribute('class'))->toContain('size-[30px]', 'bg-black/20', 'md:bg-black/25');
     }
 
     $indicator = $controls->querySelector('button[aria-label="ไปยังสไลด์ที่ 1"]');
     expect($indicator->parentElement->getAttribute('class'))->toContain('hidden min-[480px]:flex')
         ->and($indicator->getAttribute(':class'))->toContain('max-md:hidden', 'isIndicatorVisible(0, 5)', 'md:max-lg:hidden', 'isIndicatorVisible(0, 10)');
 
-    expect($controls->parentElement->getAttribute('class'))->toContain('bg-linear-to-r', 'md:contents')
+    expect($controls->getAttribute('class'))->toBe('contents')
         ->and($panel->getAttribute('class'))->toContain('md:bottom-[8px]', 'md:bg-black/10', 'md:backdrop-blur-[4px]')
         ->and($panel->querySelectorAll('button')->length)->toBe($total + 1)
         ->and($controls->querySelectorAll('button')->length)->toBe($total + 3)
