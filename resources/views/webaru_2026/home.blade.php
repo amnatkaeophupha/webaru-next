@@ -4,19 +4,29 @@
 @section('description', 'มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา มหาวิทยาลัยแห่งเมืองมรดกโลก')
 
 @section('content')
+    <h1 class="sr-only">มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา</h1>
 
     @php
-        $heroSlides = [
-            [
-                'desktop_image' => 'slide-01-desktop.webp',
-                'mobile_image' => 'slide-01-mobile.webp',
+        $heroArtwork = [
+            'temple' => [
+                'image' => 'slide-01-desktop.webp',
                 'alt' => 'วัดไชยวัฒนาราม มรดกโลกแห่งพระนครศรีอยุธยา',
             ],
-            [
-                'desktop_image' => 'slide-02-desktop.webp',
-                'mobile_image' => 'slide-02-mobile.webp',
-                'alt' => 'อาคารมหาวิทยาลัยราชภัฏพระนครศรีอยุธยาริมสระน้ำ',
+            'run' => [
+                'image' => 'ARU-RUN-2027.webp',
+                'alt' => 'กิจกรรมวิ่ง ARU RUN 2027 มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา',
             ],
+            'conference' => [
+                'image' => 'KKR-NCST-13.webp',
+                'alt' => 'การประชุมวิชาการระดับชาติด้านวิทยาศาสตร์และเทคโนโลยีราชภัฏกรุงเก่า ครั้งที่ 13 วันที่ 18–19 มีนาคม 2570 รับบทความและลงทะเบียนราคาพิเศษถึง 31 ธันวาคม 2569',
+            ],
+        ];
+
+        $heroSlides = [
+            ...array_values($heroArtwork),
+            ...array_values($heroArtwork),
+            ...array_values($heroArtwork),
+            $heroArtwork['run'],
         ];
 
         $quickServices = [
@@ -522,6 +532,7 @@
         'slides' => $heroSlides,
         'quickServices' => $quickServices,
         'interval' => 6000,
+        'showSlidePanel' => false,
     ])
 
     {{-- =========================================================
