@@ -106,6 +106,10 @@
         cursor: pointer;
     }
 
+    html:has(#hero-lightbox[open]) {
+        overflow: hidden;
+    }
+
     [x-cloak] {
         display: none !important;
     }

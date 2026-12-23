@@ -25,6 +25,8 @@ Alpine.data('heroCarousel', (config = {}) => ({
     total: Number(config.total ?? 1),
     interval: Number(config.interval ?? 6000),
 
+    lightboxOpen: false,
+    swipeStart: null,
     timer: null,
     userPaused: false,
     hoverPaused: false,
@@ -87,6 +89,50 @@ Alpine.data('heroCarousel', (config = {}) => ({
         document.removeEventListener('visibilitychange', this.visibilityHandler);
     },
 
+    get currentArtwork() {
+        return this.$refs.artwork.querySelectorAll('img')[this.active];
+    },
+
+    openLightbox() {
+        this.stop();
+        this.lightboxOpen = true;
+        this.$refs.lightbox.showModal();
+    },
+
+    closeLightbox() {
+        this.lightboxOpen = false;
+        this.focusPaused = false;
+        this.hoverPaused = false;
+        this.start();
+    },
+
+    beginSwipe(event) {
+        this.swipeStart = event.touches.length === 1 && (window.visualViewport?.scale ?? 1) <= 1
+            ? event.touches[0]
+            : null;
+    },
+
+    endSwipe(event) {
+        const start = this.swipeStart;
+        this.swipeStart = null;
+        if (!start || event.touches.length || this.total <= 1) {
+            return;
+        }
+
+        const end = event.changedTouches[0];
+        const horizontal = end.clientX - start.clientX;
+        const vertical = end.clientY - start.clientY;
+        if (Math.abs(horizontal) < 45 || Math.abs(horizontal) <= Math.abs(vertical)) {
+            return;
+        }
+
+        if (horizontal < 0) {
+            this.next();
+        } else {
+            this.previous();
+        }
+    },
+
     advance() {
         if (this.total <= 1) {
             return;
@@ -107,6 +153,13 @@ Alpine.data('heroCarousel', (config = {}) => ({
 
         this.active = (this.active - 1 + this.total) % this.total;
         this.restart();
+    },
+
+    isIndicatorVisible(index, maximum) {
+        const limit = Math.min(maximum, this.total);
+        const first = Math.max(0, Math.min(this.active - Math.floor(limit / 2), this.total - limit));
+
+        return index >= first && index < first + limit;
     },
 
     goTo(index) {
@@ -132,6 +185,8 @@ Alpine.data('heroCarousel', (config = {}) => ({
             return;
         }
 
+        this.hoverPaused = false;
+        this.focusPaused = false;
         this.start();
     },
 
@@ -158,6 +213,7 @@ Alpine.data('heroCarousel', (config = {}) => ({
     start() {
         if (
             this.total <= 1
+            || this.lightboxOpen
             || this.userPaused
             || this.hoverPaused
             || this.focusPaused
@@ -186,6 +242,119 @@ Alpine.data('heroCarousel', (config = {}) => ({
     restart() {
         this.stop();
         this.start();
+    },
+}));
+
+Alpine.data('heroViewer', () => ({
+    scale: 1,
+    offsetX: 0,
+    offsetY: 0,
+    pointers: {},
+    gesture: null,
+    lastTap: null,
+
+    resetView() {
+        this.cancelGesture();
+        this.scale = 1;
+        this.offsetX = 0;
+        this.offsetY = 0;
+    },
+
+    cancelGesture() {
+        this.pointers = {};
+        this.gesture = null;
+        this.lastTap = null;
+    },
+
+    setPosition(x, y) {
+        const { stage, zoomImage } = this.$refs;
+        const clamp = (value, size, viewport) => {
+            const limit = Math.max(0, (size * this.scale - viewport) / 2);
+            return Math.min(limit, Math.max(-limit, value));
+        };
+
+        this.offsetX = clamp(x, zoomImage.offsetWidth, stage.clientWidth);
+        this.offsetY = clamp(y, zoomImage.offsetHeight, stage.clientHeight);
+    },
+
+    zoom(value, x = 0, y = 0) {
+        const next = Math.max(1, Math.min(4, value));
+        const ratio = next / this.scale;
+        this.scale = next;
+        this.setPosition(x + (this.offsetX - x) * ratio, y + (this.offsetY - y) * ratio);
+    },
+
+    point(event) {
+        const rect = this.$refs.stage.getBoundingClientRect();
+        return {
+            x: event.clientX - rect.left - rect.width / 2,
+            y: event.clientY - rect.top - rect.height / 2,
+        };
+    },
+
+    beginGesture(event) {
+        if (event.button !== 0 || Object.keys(this.pointers).length >= 2) {
+            return;
+        }
+
+        event.currentTarget.setPointerCapture(event.pointerId);
+        this.pointers[event.pointerId] = this.point(event);
+        const [first, second] = Object.values(this.pointers);
+        if (second) {
+            this.lastTap = null;
+            this.gesture = {
+                distance: Math.max(1, Math.hypot(first.x - second.x, first.y - second.y)),
+                scale: this.scale,
+            };
+        } else {
+            this.gesture = { ...first, offsetX: this.offsetX, offsetY: this.offsetY };
+        }
+    },
+
+    moveGesture(event) {
+        if (!this.pointers[event.pointerId]) {
+            return;
+        }
+
+        this.pointers[event.pointerId] = this.point(event);
+        const [first, second] = Object.values(this.pointers);
+        const start = this.gesture;
+        if (second) {
+            const distance = Math.hypot(first.x - second.x, first.y - second.y);
+            this.zoom(start.scale * distance / start.distance, (first.x + second.x) / 2, (first.y + second.y) / 2);
+        } else if (this.scale > 1) {
+            this.setPosition(start.offsetX + first.x - start.x, start.offsetY + first.y - start.y);
+        }
+    },
+
+    finishGesture(event) {
+        if (!this.pointers[event.pointerId]) {
+            return;
+        }
+
+        const start = this.gesture;
+        const lastTap = this.lastTap;
+        this.cancelGesture();
+        if (start.distance) {
+            return;
+        }
+
+        const point = this.point(event);
+        const dx = point.x - start.x;
+        const dy = point.y - start.y;
+        if (this.scale === 1 && Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) {
+                this.next();
+            } else {
+                this.previous();
+            }
+        } else if (Math.hypot(dx, dy) < 10) {
+            if (lastTap && event.timeStamp - lastTap.time < 350 && Math.hypot(point.x - lastTap.x, point.y - lastTap.y) < 30) {
+                this.zoom(this.scale > 1 ? 1 : 2, point.x, point.y);
+            } else {
+                this.lastTap = { ...point, time: event.timeStamp };
+            }
+        }
     },
 }));
 

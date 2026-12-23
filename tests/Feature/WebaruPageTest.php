@@ -9,16 +9,90 @@ test('the WebARU home page renders the responsive hero carousel', function () {
     $response
         ->assertSuccessful()
         ->assertSee('มหาวิทยาลัยแห่งเมืองมรดกโลก')
-        ->assertSee('slide-01-desktop.webp', false)
-        ->assertSee('slide-01-mobile.webp', false)
-        ->assertSee('slide-02-desktop.webp', false)
-        ->assertSee('slide-02-mobile.webp', false)
-        ->assertSee('fetchpriority="high"', false)
-        ->assertSee('loading="lazy"', false)
         ->assertSee('aria-label="แสดงสไลด์ก่อนหน้า"', false)
         ->assertSee('aria-label="แสดงสไลด์ถัดไป"', false)
         ->assertSee(':aria-pressed="userPaused.toString()"', false);
+
+    $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR, 'UTF-8');
+    $images = $document->querySelectorAll('#home [aria-roledescription="slide"] img');
+
+    $controls = $document->querySelector('[aria-label="ควบคุมสไลด์"]');
+    expect($controls->querySelector('[role="status"]')->parentElement->getAttribute('class'))->toBe('hidden')
+        ->and($controls->querySelectorAll('div.hidden button[aria-label^="ไปยังสไลด์ที่"]')->length)->toBe(10);
+
+    expect($images->length)->toBe(10)
+        ->and($images[0]->getAttribute('src'))->toBe(asset('images/webaru_2026/hero/slide-01-desktop.webp'))
+        ->and($images[0]->getAttribute('fetchpriority'))->toBe('high')
+        ->and($images[0]->getAttribute('class'))->toContain('md:object-cover')
+        ->and($images[1]->getAttribute('src'))->toBe(asset('images/webaru_2026/hero/ARU-RUN-2027.webp'))
+        ->and($images[1]->getAttribute('class'))->toContain('md:object-cover')
+        ->and($images[1]->getAttribute('loading'))->toBe('lazy')
+        ->and($images[2]->getAttribute('src'))->toBe(asset('images/webaru_2026/hero/KKR-NCST-13.webp'))
+        ->and($images[2]->getAttribute('loading'))->toBe('lazy')
+        ->and($images[2]->getAttribute('alt'))->toContain('ครั้งที่ 13')
+        ->and($document->querySelector('#home source'))->toBeNull()
+        ->and($document->querySelectorAll('#home button[aria-controls="hero-lightbox"]')->length)->toBe(1)
+        ->and($document->querySelectorAll('#home dialog#hero-lightbox')->length)->toBe(1)
+        ->and($document->querySelectorAll('#hero-lightbox button[aria-label^="เลือกภาพที่"]')->length)->toBe($images->length)
+        ->and($document->querySelector('#hero-lightbox button[autofocus]')->getAttribute('aria-label'))->toBe('ปิดภาพขยาย');
+
+    foreach ([3 => 0, 4 => 1, 5 => 2, 6 => 0, 7 => 1, 8 => 2, 9 => 1] as $index => $original) {
+        expect($images[$index]->getAttribute('src'))->toBe($images[$original]->getAttribute('src'))
+            ->and($images[$index]->getAttribute('alt'))->toBe($images[$original]->getAttribute('alt'))
+            ->and($images[$index]->getAttribute('loading'))->toBe('lazy');
+    }
 });
+
+test('the home page keeps an accessible heading and services without the mobile introduction', function () {
+    $response = $this->get(route('2026.home'))->assertSuccessful();
+    $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR, 'UTF-8');
+
+    expect($document->querySelectorAll('h1')->length)->toBe(1)
+        ->and($document->querySelector('main > h1.sr-only')->textContent)->toBe('มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา')
+        ->and($document->querySelector('#home')->textContent)->toContain('UMIS')->not->toContain('สร้างคนดี มีปัญญา', 'สมัครเรียนออนไลน์')
+        ->and($document->querySelector('#admission a[href*="admissiononline.aru.ac.th"]')->textContent)->toContain('สมัครเรียนออนไลน์');
+});
+
+test('a single hero slide displays without playback controls', function () {
+    $html = view('webaru_2026.sections.carousel', [
+        'slides' => [['image' => 'ARU-RUN-2027.webp', 'alt' => 'ARU RUN 2027']],
+        'quickServices' => [],
+    ])->render();
+
+    expect($html)->toContain('ARU-RUN-2027.webp', 'id="hero-lightbox"', 'ปิดภาพขยาย')
+        ->not->toContain('แสดงสไลด์ก่อนหน้า', 'แสดงสไลด์ถัดไป', 'togglePlay()', 'goTo(', 'ภาพถัดไป', 'ภาพก่อนหน้า');
+});
+
+test('the hero controller offers slide selection and playback for multiple banners', function (int $total) {
+    $html = view('webaru_2026.sections.carousel', [
+        'slides' => array_fill(0, $total, ['image' => 'ARU-RUN-2027.webp', 'alt' => 'ARU RUN 2027']),
+        'quickServices' => [],
+    ])->render();
+
+    $document = HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8');
+    $controls = $document->querySelector('[aria-label="ควบคุมสไลด์"]');
+
+    $panel = $controls->querySelector('[role="status"]')->parentElement;
+
+    foreach (['ก่อนหน้า' => 'md:left-4', 'ถัดไป' => 'md:right-4'] as $label => $position) {
+        $arrow = $controls->querySelector('button[aria-label="แสดงสไลด์'.$label.'"]');
+        expect($arrow->parentElement->isSameNode($controls))->toBeTrue()
+            ->and($arrow->getAttribute('class'))->toContain($position, 'md:top-1/2', 'md:-translate-y-1/2', 'md:bg-black/25');
+    }
+
+    $indicator = $controls->querySelector('button[aria-label="ไปยังสไลด์ที่ 1"]');
+    expect($indicator->parentElement->getAttribute('class'))->toContain('hidden min-[480px]:flex')
+        ->and($indicator->getAttribute(':class'))->toContain('max-md:hidden', 'isIndicatorVisible(0, 5)', 'md:max-lg:hidden', 'isIndicatorVisible(0, 10)');
+
+    expect($controls->parentElement->getAttribute('class'))->toContain('bg-linear-to-r', 'md:contents')
+        ->and($panel->getAttribute('class'))->toContain('md:bottom-[8px]', 'md:bg-black/10', 'md:backdrop-blur-[4px]')
+        ->and($panel->querySelectorAll('button')->length)->toBe($total + 1)
+        ->and($controls->querySelectorAll('button')->length)->toBe($total + 3)
+        ->and($controls->querySelectorAll('button[aria-label^="ไปยังสไลด์ที่"]')->length)->toBe($total)
+        ->and($controls->querySelectorAll('button.h-11.w-7 span[class~="size-1.5"].rounded-full.transition-colors')->length)->toBe($total)
+        ->and($controls->querySelectorAll('button svg')->length)->toBe(3)
+        ->and(trim($controls->querySelector('[role="status"]')->textContent))->toEndWith((string) $total);
+})->with([2, 6, 10]);
 
 test('the WebARU home page renders the reference footer structure', function () {
     $response = $this->get(route('2026.home'));
@@ -71,22 +145,15 @@ test('the Hero carousel JavaScript supports pause states and lifecycle cleanup',
         ->toContain('destroy()');
 });
 test('the Hero artwork uses the expected dimensions and file budgets', function () {
-    $artwork = [
-        'slide-01-desktop.webp' => ['width' => 1920, 'height' => 720, 'max_kilobytes' => 400],
-        'slide-02-desktop.webp' => ['width' => 1920, 'height' => 720, 'max_kilobytes' => 400],
-        'slide-01-mobile.webp' => ['width' => 768, 'height' => 1024, 'max_kilobytes' => 180],
-        'slide-02-mobile.webp' => ['width' => 768, 'height' => 1024, 'max_kilobytes' => 180],
-    ];
-
-    foreach ($artwork as $filename => $expected) {
+    foreach (['slide-01-desktop.webp', 'ARU-RUN-2027.webp', 'KKR-NCST-13.webp'] as $filename) {
         $path = public_path('images/webaru_2026/hero/'.$filename);
         [$width, $height] = getimagesize($path);
 
         expect($path)
             ->toBeFile()
-            ->and($width)->toBe($expected['width'])
-            ->and($height)->toBe($expected['height'])
-            ->and(filesize($path))->toBeLessThan($expected['max_kilobytes'] * 1024);
+            ->and($width)->toBe(1920)
+            ->and($height)->toBe(720)
+            ->and(filesize($path))->toBeLessThan(400 * 1024);
     }
 });
 
