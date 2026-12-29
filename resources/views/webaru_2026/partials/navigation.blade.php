@@ -18,87 +18,9 @@
         */
         [
             'label' => 'เกี่ยวกับมหาวิทยาลัย',
-            'pattern' => 'about*',
+            'pattern' => '2026.about.*',
 
-            'children' => [
-                [
-                    'label' => 'ประวัติมหาวิทยาลัย',
-                    'url' => 'https://www.aru.ac.th/index.php/home/history',
-                    'new_tab' => true,
-                ],
-
-                [
-                    'label' => 'วีดิทัศน์แนะนำมหาวิทยาลัย',
-                    'url' => 'https://www.aru.ac.th/index.php/home/videointro',
-                    'new_tab' => true,
-                ],
-
-                [
-                    'label' => 'สัญลักษณ์ของมหาวิทยาลัย',
-                    'url' => 'https://www.aru.ac.th/index.php/home/symbol',
-                    'new_tab' => true,
-                ],
-
-                [
-                    'label' => 'ปรัชญา พันธกิจ วิสัยทัศน์',
-                    'url' => 'https://www.aru.ac.th/index.php/home/strategic',
-                    'new_tab' => true,
-                ],
-
-                [
-                    'label' => 'แผนผังมหาวิทยาลัย',
-                    'url' => 'https://www.aru.ac.th/index.php/home/map',
-                    'new_tab' => true,
-                ],
-
-                [
-                    'label' => 'นโยบาย แผนยุทธศาสตร์',
-                    'url' => 'https://www.aru.ac.th/myadmin/uploads/plan/download/20240625-e7e488a8.pdf',
-                    'new_tab' => true,
-                ],
-
-                [
-                    'label' => 'กฏหมายที่เกี่ยวข้อง',
-
-                    'children' => [
-                        [
-                            'label' => 'กฎหมายเกี่ยวกับทรัพยากรบุคคล',
-                            'url' => 'https://aru.ac.th/law_aru/?page=directive',
-                            'new_tab' => true,
-                        ],
-
-                        [
-                            'label' => 'กฎหมายเกี่ยวกับมหาวิทยาลัย',
-                            'url' => 'https://aru.ac.th/council/edoc-council/',
-                            'new_tab' => true,
-                        ],
-                    ],
-                ],
-
-                [
-                    'label' => 'โครงสร้างการแบ่งส่วนราชการภายใน',
-                    'url' => 'https://www.aru.ac.th/index.php/home/structure',
-                    'new_tab' => true,
-                ],
-
-                [
-                    'label' => 'คณะกรรมการสภามหาวิทยาลัย',
-                    'url' => 'https://www.aru.ac.th/council/?page=committee_new',
-                    'new_tab' => true,
-                ],
-
-                [
-                    'label' => 'คณะผู้บริหาร',
-                    'url' => 'https://www.aru.ac.th/index.php/home/executive/0',
-                    'new_tab' => true,
-                ],
-
-                [
-                    'label' => 'ARU EdPEx KPI Dashboard',
-                    'url' => 'https://www.aru.ac.th/edpex-kpi/',
-                    'new_tab' => true,
-                ],
-            ],
+            'children' => config('webaru.about'),
         ],
 
         /*
@@ -558,7 +480,7 @@
                     <button type="button" x-ref="trigger" aria-controls="menu-{{ $index }}"
                         :aria-expanded="(activeMenu === index).toString()"
                         @click="activeMenu = activeMenu === index && pinned ? null : index; pinned = true"
-                        class="{{ $triggerClass }} justify-between aria-expanded:bg-aru-primary/5 aria-expanded:text-aru-primary">
+                        class="{{ $triggerClass }} {{ request()->routeIs($menu['pattern'] ?? '') ? 'text-aru-primary' : '' }} justify-between aria-expanded:bg-aru-primary/5 aria-expanded:text-aru-primary">
                         {{ $menu['label'] }}
                         <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
                             class="size-4 shrink-0 lg:size-3.5 transition-transform motion-reduce:transition-none" :class="{ 'rotate-180': activeMenu === index }">

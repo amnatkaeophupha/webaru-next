@@ -165,10 +165,27 @@ test('WebARU navigation preserves the three menu levels and external links', fun
     expect($menu->firstElementChild->childElementCount)->toBe(7)
         ->and($menu->querySelector('a[aria-current="page"]')->getAttribute('href'))->toBe(route('2026.home'))
         ->and($menu->querySelectorAll('a')->length)->toBe(61)
-        ->and($menu->querySelectorAll('a[target="_blank"][rel="noopener noreferrer"]')->length)->toBe(60)
+        ->and($menu->querySelectorAll('a[target="_blank"][rel="noopener noreferrer"]')->length)->toBe(58)
         ->and(trim($menu->querySelector('ul ul ul a[href="https://www.aru.ac.th/edu"]')->textContent))->toBe('คณะครุศาสตร์');
 
     foreach ($menu->querySelectorAll('button[aria-controls]') as $button) {
         expect($menu->querySelectorAll('#'.$button->getAttribute('aria-controls'))->length)->toBe(1);
     }
+});
+
+test('university history opens in the same tab and highlights its navigation link', function () {
+    $url = route('2026.about.history');
+    $response = $this->get($url)->assertSuccessful()
+        ->assertSee('ประวัติมหาวิทยาลัยฉบับเต็ม');
+    $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR, 'UTF-8');
+    $link = $document->querySelector('#mobile-navigation a[aria-current="page"]');
+    $events = $document->querySelectorAll('.history-timeline .history-date-pill');
+
+    expect($link->getAttribute('href'))->toBe($url)
+        ->and($link->hasAttribute('target'))->toBeFalse()
+        ->and($events->length)->toBe(4)
+        ->and(trim($events->item(0)->textContent))->toBe('พ.ศ. ๒๔๔๘')
+        ->and(trim($events->item(1)->textContent))->toBe('พ.ศ. ๒๕๓๕')
+        ->and(trim($events->item(2)->textContent))->toBe('พ.ศ. ๒๕๓๘')
+        ->and(trim($events->item(3)->textContent))->toBe('พ.ศ. ๒๕๔๒–๒๕๔๗');
 });

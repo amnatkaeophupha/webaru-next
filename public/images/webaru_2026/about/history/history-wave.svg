@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="280" viewBox="0 0 1920 280" preserveAspectRatio="none" role="img" aria-labelledby="wave-title">
+  <title id="wave-title">สายน้ำสีเขียวอมฟ้าและเส้นโค้งสีทอง</title>
+  <defs>
+    <linearGradient id="aru-water" x1="0%" x2="100%" y1="30%" y2="50%">
+      <stop stop-color="#5acdb8"/>
+      <stop offset=".37" stop-color="#12b8aa"/>
+      <stop offset=".78" stop-color="#00a49e"/>
+      <stop offset="1" stop-color="#008981"/>
+    </linearGradient>
+    <linearGradient id="aru-ripple" x1="0%" x2="100%" y1="20%" y2="75%">
+      <stop stop-color="#a0e5d6"/>
+      <stop offset=".5" stop-color="#67d5c7"/>
+      <stop offset="1" stop-color="#14afa7"/>
+    </linearGradient>
+    <linearGradient id="aru-gold">
+      <stop stop-color="#e8a31b"/>
+      <stop offset=".22" stop-color="#ffda6c"/>
+      <stop offset=".52" stop-color="#fff0a4"/>
+      <stop offset=".8" stop-color="#efac25"/>
+      <stop offset="1" stop-color="#ffd871"/>
+    </linearGradient>
+  </defs>
+  <path fill="#fffdf2" d="M0 115C270 164 346 252 622 220S1016 88 1313 133C1564 171 1692 18 1920 10V280H0Z"/>
+  <path fill="url(#aru-ripple)" d="M0 151C273 212 352 277 639 231S1044 113 1302 151C1570 191 1702 45 1920 30V280H0Z"/>
+  <path fill="url(#aru-water)" d="M0 151C295 222 363 290 681 244C1095 184 1030 143 1322 170C1531 189 1732 42 1920 30V280H0Z"/>
+  <path d="M-4 115C303 173 426 292 792 264C1116 239 1260 185 1484 124C1661 76 1785 11 1924 11" stroke="url(#aru-gold)" stroke-width="5.5" fill="none"/>
+</svg>

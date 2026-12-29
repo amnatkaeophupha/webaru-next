@@ -8,4 +8,6 @@ Route::get('/', function () {
 
 Route::prefix('2026')->name('2026.')->group(function () {
     Route::view('/', 'webaru_2026.home')->name('home');
+    Route::view('/about/history', 'webaru_2026.about.history')->name('about.history');
+    Route::view('/about/videointro', 'webaru_2026.about.videointro')->name('about.videointro');
 });
