@@ -21,6 +21,18 @@ flowchart TD
 
 [เส้นทางเว็บ](../routes/web.php) กำหนด `GET /` ให้คืน view `welcome` และใช้ `Route::view` สำหรับ `GET /2026` ชื่อ `2026.home` จึงไม่มี Controller ขั้นกลางสำหรับหน้า WebARU ส่วน `/up` กำหนดแยกใน [bootstrap/app.php](../bootstrap/app.php) สำหรับตรวจสุขภาพแอป
 
+## หน้าเกี่ยวกับมหาวิทยาลัย
+
+ตรวจสอบจาก `routes/web.php` วันที่ 29 ธันวาคม 2569: Route ทั้งสามอยู่ในกลุ่ม prefix `2026` และ name prefix `2026.` ใช้ `Route::view` แสดง Blade โดยตรง
+
+| URL (GET) | ชื่อ Route | Blade |
+|---|---|---|
+| `/2026/about/history` | `2026.about.history` | [history.blade.php](../resources/views/webaru_2026/about/history.blade.php) |
+| `/2026/about/videointro` | `2026.about.videointro` | [videointro.blade.php](../resources/views/webaru_2026/about/videointro.blade.php) |
+| `/2026/about/symbol` | `2026.about.symbol` | [symbol.blade.php](../resources/views/webaru_2026/about/symbol.blade.php) |
+
+ใช้ Layout `webaru_2026.layouts.app` ร่วมกับหน้าแรก แต่เนื้อหามาจาก Blade ของแต่ละหน้า ไม่ผ่าน 8 sections ของหน้าแรก ภาพและไฟล์ดาวน์โหลดอยู่ใน [public/images/webaru_2026/about/](../public/images/webaru_2026/about/) และเรียกด้วย `asset()` ไม่ต้องมีตารางฐานข้อมูลใหม่สำหรับทั้งสามหน้านี้ ดูวิธีดูแลและบันทึกการพัฒนาใน [operation.md](operation.md#การดูแลหน้าเกี่ยวกับมหาวิทยาลัย)
+
 ## แผนที่ไฟล์
 
 | จุดแก้ไข | หน้าที่ |
