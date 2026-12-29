@@ -189,3 +189,11 @@ test('university history opens in the same tab and highlights its navigation lin
         ->and(trim($events->item(2)->textContent))->toBe('พ.ศ. ๒๕๓๘')
         ->and(trim($events->item(3)->textContent))->toBe('พ.ศ. ๒๕๔๒–๒๕๔๗');
 });
+
+test('university video page displays its title and embedded video', function () {
+    $this->get(route('2026.about.videointro'))
+        ->assertSuccessful()
+        ->assertSee('วีดิทัศน์แนะนำมหาวิทยาลัย')
+        ->assertSee('มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา')
+        ->assertSee('https://www.youtube.com/embed/2qlrjaGQqyY', false);
+});

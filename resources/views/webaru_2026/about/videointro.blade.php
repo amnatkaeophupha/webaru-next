@@ -50,13 +50,13 @@
         .aru-videointro h1 {
             margin: 14px 0 4px;
             color: var(--video-red);
-            font-size: clamp(1.65rem, 3.4vw, 3.25rem);
+            font-size: clamp(1.4rem, 2.8vw, 2.5rem);
             font-weight: 800;
             line-height: 1.25;
         }
 
         .aru-videointro .video-subtitle {
-            font-size: clamp(1.05rem, 2.15vw, 1.9rem);
+            font-size: clamp(1rem, 1.7vw, 1.4rem);
             font-weight: 700;
             line-height: 1.45;
         }
