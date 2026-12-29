@@ -165,10 +165,22 @@ test('WebARU navigation preserves the three menu levels and external links', fun
     expect($menu->firstElementChild->childElementCount)->toBe(7)
         ->and($menu->querySelector('a[aria-current="page"]')->getAttribute('href'))->toBe(route('2026.home'))
         ->and($menu->querySelectorAll('a')->length)->toBe(61)
-        ->and($menu->querySelectorAll('a[target="_blank"][rel="noopener noreferrer"]')->length)->toBe(60)
+        ->and($menu->querySelectorAll('a[target="_blank"][rel="noopener noreferrer"]')->length)->toBe(59)
         ->and(trim($menu->querySelector('ul ul ul a[href="https://www.aru.ac.th/edu"]')->textContent))->toBe('คณะครุศาสตร์');
 
     foreach ($menu->querySelectorAll('button[aria-controls]') as $button) {
         expect($menu->querySelectorAll('#'.$button->getAttribute('aria-controls'))->length)->toBe(1);
+    }
+});
+
+test('university history opens in the same tab and highlights both menus', function () {
+    $url = route('2026.about.history');
+    $response = $this->get($url)->assertOk()->assertSeeInOrder(['ประวัติความเป็นมา', '2448', '2535', '2538', '2547']);
+    $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR, 'UTF-8');
+
+    foreach (['#mobile-navigation', '#section-navigation'] as $menu) {
+        $link = $document->querySelector($menu.' a[aria-current="page"]');
+        expect($link->getAttribute('href'))->toBe($url)
+            ->and($link->hasAttribute('target'))->toBeFalse();
     }
 });

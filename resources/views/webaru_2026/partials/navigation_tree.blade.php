@@ -17,8 +17,9 @@
                     </div>
                 </div>
             @else
-                <a href="{{ $item['url'] }}" @if ($item['new_tab'] ?? false) target="_blank" rel="noopener noreferrer" @endif
-                    class="flex min-h-11 items-center rounded-lg px-2 py-2 transition-colors hover:bg-aru-primary/5 hover:text-aru-primary focus-visible:outline-aru-primary">
+                <a href="{{ isset($item['route']) ? route($item['route']) : $item['url'] }}" @if ($item['new_tab'] ?? false) target="_blank" rel="noopener noreferrer" @endif
+                    @if (isset($item['route']) && request()->routeIs($item['route'])) aria-current="page" @endif
+                    class="aria-[current=page]:bg-aru-primary/5 aria-[current=page]:text-aru-primary aria-[current=page]:font-semibold flex min-h-11 items-center rounded-lg px-2 py-2 transition-colors hover:bg-aru-primary/5 hover:text-aru-primary focus-visible:outline-aru-primary">
                     {{ $item['label'] }}
                 </a>
             @endif
