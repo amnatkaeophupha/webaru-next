@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3440" height="400" viewBox="-1000 0 3440 400" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="1600" y2="400">
+      <stop stop-color="#FCE9B9"/><stop offset=".62" stop-color="#F7C538"/><stop offset="1" stop-color="#E8AD2A"/>
+    </linearGradient>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="400">
+      <stop stop-color="#B02535"/><stop offset=".5" stop-color="#981B25"/><stop offset="1" stop-color="#75111E"/>
+    </linearGradient>
+    <linearGradient id="softGold" gradientUnits="userSpaceOnUse" x1="740" y1="0" x2="1600" y2="0">
+      <stop stop-color="#FCE9B9" stop-opacity="0"/><stop offset=".55" stop-color="#F8D77F" stop-opacity=".7"/><stop offset="1" stop-color="#F7C538"/>
+    </linearGradient>
+  </defs>
+  <path d="M1010 0H2440V400H740C875 329 970 163 1010 0Z" fill="url(#softGold)"/>
+  <path d="M1130 0H1250L1050 260H940Z" fill="url(#red)"/>
+  <path d="M-1000 230C-580 235 -240 215 0 312C205 395 370 397 585 369C812 339 1057 277 1210 298C1310 311 1390 348 1440 366C1780 390 2100 335 2440 310V400H-1000Z" fill="url(#red)"/>
+  <path d="M320 400C510 367 708 353 910 314C1100 277 1270 279 1440 311C1750 370 2150 305 2440 260V400Z" fill="url(#gold)"/>
+  <path d="M750 400C930 366 1045 277 1165 218C1263 170 1367 185 1440 174C1760 128 2100 75 2440 95V400Z" fill="url(#red)"/>
+  <path d="M750 400C930 366 1045 277 1165 218C1263 170 1367 185 1440 174C1760 128 2100 75 2440 95" fill="none" stroke="#FFE49A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M760 400C936 375 1058 290 1171 231C1275 179 1368 195 1440 183C1760 137 2100 84 2440 104" fill="none" stroke="#E8B83D" stroke-width="1.2" opacity=".65"/>
+  <!-- Fine golden wave ribbons, kept behind the existing identity artwork. -->
+  <g fill="none" stroke-linecap="round" opacity=".56">
+    <path d="M-1000 278C-570 269 -245 255 0 335C180 393 340 415 565 422" stroke="#F6D77D" stroke-width="1.6"/>
+    <path d="M-1000 285C-570 277 -245 262 0 340C180 398 340 418 565 422" stroke="#EBC052" stroke-width="1.05"/>
+    <path d="M-1000 292C-570 285 -245 269 0 345C180 403 340 421 565 422" stroke="#F6D77D" stroke-width="1.05"/>
+    <path d="M-1000 299C-570 293 -245 276 0 350C180 408 340 424 565 422" stroke="#EBC052" stroke-width="1.05"/>
+    <path d="M-1000 306C-570 301 -245 283 0 355C180 413 340 427 565 422" stroke="#F6D77D" stroke-width="1.05"/>
+    <path d="M-1000 313C-570 309 -245 290 0 360C180 418 340 430 565 422" stroke="#EBC052" stroke-width="1.05"/>
+    <path d="M-1000 320C-570 317 -245 297 0 365C180 423 340 433 565 422" stroke="#F6D77D" stroke-width="1.05"/>
+  </g>
+  <g fill="none" stroke-linecap="round" opacity=".63">
+    <path d="M470 410C675 383 840 374 1025 301C1190 238 1305 168 1450 158C1770 136 2100 65 2440 77" stroke="#D49C24" stroke-width="1.6"/>
+    <path d="M485 410C675 379 840 369 1025 296C1190 232 1305 162 1450 153C1770 128 2100 58 2440 71" stroke="#B98219" stroke-width="1.05"/>
+    <path d="M500 410C675 375 840 364 1025 291C1190 226 1305 156 1450 148C1770 120 2100 51 2440 65" stroke="#B98219" stroke-width="1.05"/>
+    <path d="M515 410C675 371 840 359 1025 286C1190 220 1305 150 1450 143C1770 112 2100 44 2440 59" stroke="#D49C24" stroke-width="1.05"/>
+    <path d="M530 410C675 367 840 354 1025 281C1190 214 1305 144 1450 138C1770 104 2100 37 2440 53" stroke="#B98219" stroke-width="1.05"/>
+    <path d="M545 410C675 363 840 349 1025 276C1190 208 1305 138 1450 133C1770 96 2100 30 2440 47" stroke="#B98219" stroke-width="1.05"/>
+    <path d="M560 410C675 359 840 344 1025 271C1190 202 1305 132 1450 128C1770 88 2100 23 2440 41" stroke="#D49C24" stroke-width="1.05"/>
+    <path d="M575 410C675 355 840 339 1025 266C1190 196 1305 126 1450 123C1770 80 2100 16 2440 35" stroke="#B98219" stroke-width="1.05"/>
+  </g>
+</svg>

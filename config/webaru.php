@@ -14,8 +14,7 @@ return [
 
         [
             'label' => 'สัญลักษณ์ของมหาวิทยาลัย',
-            'url' => 'https://www.aru.ac.th/index.php/home/symbol',
-            'new_tab' => true,
+            'route' => '2026.about.symbol',
         ],
 
         [
