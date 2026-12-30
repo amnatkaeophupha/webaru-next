@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3440" height="440" viewBox="-1000 0 3440 440" preserveAspectRatio="xMidYMid meet">
+  <title>ARU Strategic Direction — full-width hero background</title>
+  <desc>Cream, crimson and gold proportional vector ribbons with fine parallel gold wave lines; no lettering or people.</desc>
+  <defs>
+    <linearGradient id="cream" gradientUnits="userSpaceOnUse" x1="-600" y1="10" x2="1100" y2="440">
+      <stop stop-color="#FFFCF5"/><stop offset=".6" stop-color="#FBF6E8"/><stop offset="1" stop-color="#F4E4B9"/>
+    </linearGradient>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="470" y1="0" x2="1720" y2="440">
+      <stop stop-color="#BF263B"/><stop offset=".52" stop-color="#981B25"/><stop offset="1" stop-color="#72101C"/>
+    </linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="330" y1="430" x2="1000" y2="0">
+      <stop stop-color="#D9A118"/><stop offset=".38" stop-color="#F8D86A"/><stop offset=".62" stop-color="#FFEAA7"/><stop offset="1" stop-color="#CB9418"/>
+    </linearGradient>
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="-500" y1="440" x2="1700" y2="0">
+      <stop stop-color="#E8B82B" stop-opacity=".8"/><stop offset=".5" stop-color="#F9CF56"/><stop offset="1" stop-color="#FFF0AE"/>
+    </linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="780" cy="40" r="520">
+      <stop stop-color="#FFF4CD" stop-opacity=".7"/><stop offset="1" stop-color="#FFF4CD" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="-1000" y="0" width="3440" height="440" fill="url(#cream)"/>
+  <rect x="-1000" y="0" width="3440" height="440" fill="url(#glow)"/>
+  <path d="M1010 -50H2440V440H220C460 415 628 343 774 220C899 115 931 75 1010 -50Z" fill="url(#red)"/>
+  <path d="M940 -30C913 85 859 166 762 249C627 365 454 407 220 440H304C492 420 646 362 787 250C893 165 951 83 981 -30Z" fill="url(#gold)"/>
+  <path d="M913 -30C900 80 838 177 737 260C592 378 419 413 171 440H220C454 407 627 365 762 249C859 166 913 85 940 -30Z" fill="#FFF0B5" opacity=".86"/>
+  <path d="M-1000 396C-680 365 -333 377 -20 406C160 423 291 431 415 412C610 382 773 337 890 288C677 412 470 447 214 440H-1000Z" fill="#F8D779" opacity=".55"/>
+  <path d="M-1000 430C-580 381 -285 404 18 432C141 444 263 441 404 425C261 453 86 453 -1000 440Z" fill="url(#gold)" opacity=".84"/>
+  <g fill="none" stroke="#D9A31F" stroke-width="1.15" opacity=".72">
+    <path d="M-1000 386C-670 366 -360 369 -70 385S255 441 440 416"/>
+    <path d="M-1000 394C-670 373 -360 376 -70 392S255 444 440 416"/>
+    <path d="M-1000 402C-670 380 -360 383 -70 399S255 447 440 416"/>
+    <path d="M-1000 410C-670 387 -360 390 -70 406S255 450 440 416"/>
+    <path d="M-1000 418C-670 394 -360 397 -70 413S255 453 440 416"/>
+    <path d="M-1000 426C-670 401 -360 404 -70 420S255 456 440 416"/>
+  </g>
+  <g fill="none" stroke="url(#line)" stroke-width="1.3" opacity=".84">
+    <path d="M310 440C560 405 700 327 840 205S1002 55 1025 -30"/>
+    <path d="M330 440C575 405 714 328 850 205S1014 58 1040 -30"/>
+    <path d="M350 440C590 405 728 329 860 205S1026 61 1055 -30"/>
+    <path d="M370 440C605 405 742 330 870 205S1038 64 1070 -30"/>
+    <path d="M390 440C620 405 756 331 880 205S1050 67 1085 -30"/>
+    <path d="M410 440C635 405 770 332 890 205S1062 70 1100 -30"/>
+  </g>
+  <g fill="none" stroke="#F1C653" stroke-width="1.1" opacity=".70">
+    <path d="M1200 468C1420 430 1510 288 1700 195S2070 111 2440 -20"/>
+    <path d="M1230 468C1430 432 1531 296 1712 201S2090 121 2440 -6"/>
+    <path d="M1260 468C1440 434 1552 304 1724 207S2110 131 2440 8"/>
+    <path d="M1290 468C1450 436 1573 312 1736 213S2130 141 2440 22"/>
+    <path d="M1320 468C1460 438 1594 320 1748 219S2150 151 2440 36"/>
+    <path d="M1350 468C1470 440 1615 328 1760 225S2170 161 2440 50"/>
+    <path d="M1380 468C1480 442 1636 336 1772 231S2190 171 2440 64"/>
+    <path d="M1410 468C1490 444 1657 344 1784 237S2210 181 2440 78"/>
+  </g>
+</svg>

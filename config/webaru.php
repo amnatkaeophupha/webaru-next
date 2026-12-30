@@ -19,8 +19,7 @@ return [
 
         [
             'label' => 'ปรัชญา พันธกิจ วิสัยทัศน์',
-            'url' => 'https://www.aru.ac.th/index.php/home/strategic',
-            'new_tab' => true,
+            'route' => '2026.about.strategic',
         ],
 
         [

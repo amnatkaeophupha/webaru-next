@@ -23,15 +23,16 @@ flowchart TD
 
 ## หน้าเกี่ยวกับมหาวิทยาลัย
 
-ตรวจสอบจาก `routes/web.php` วันที่ 29 ธันวาคม 2569: Route ทั้งสามอยู่ในกลุ่ม prefix `2026` และ name prefix `2026.` ใช้ `Route::view` แสดง Blade โดยตรง
+ตรวจสอบจาก `routes/web.php` วันที่ 30 ธันวาคม 2569: Route ทั้งสี่อยู่ในกลุ่ม prefix `2026` และ name prefix `2026.` ใช้ `Route::view` แสดง Blade โดยตรง
 
 | URL (GET) | ชื่อ Route | Blade |
 |---|---|---|
 | `/2026/about/history` | `2026.about.history` | [history.blade.php](../resources/views/webaru_2026/about/history.blade.php) |
 | `/2026/about/videointro` | `2026.about.videointro` | [videointro.blade.php](../resources/views/webaru_2026/about/videointro.blade.php) |
 | `/2026/about/symbol` | `2026.about.symbol` | [symbol.blade.php](../resources/views/webaru_2026/about/symbol.blade.php) |
+| `/2026/about/strategic` | `2026.about.strategic` | [strategic.blade.php](../resources/views/webaru_2026/about/strategic.blade.php) |
 
-ใช้ Layout `webaru_2026.layouts.app` ร่วมกับหน้าแรก แต่เนื้อหามาจาก Blade ของแต่ละหน้า ไม่ผ่าน 8 sections ของหน้าแรก ภาพและไฟล์ดาวน์โหลดอยู่ใน [public/images/webaru_2026/about/](../public/images/webaru_2026/about/) และเรียกด้วย `asset()` ไม่ต้องมีตารางฐานข้อมูลใหม่สำหรับทั้งสามหน้านี้ ดูวิธีดูแลและบันทึกการพัฒนาใน [operation.md](operation.md#การดูแลหน้าเกี่ยวกับมหาวิทยาลัย)
+ใช้ Layout `webaru_2026.layouts.app` ร่วมกับหน้าแรก แต่เนื้อหามาจาก Blade ของแต่ละหน้า ไม่ผ่าน 8 sections ของหน้าแรก ภาพและไฟล์ดาวน์โหลดอยู่ใน [public/images/webaru_2026/about/](../public/images/webaru_2026/about/) และเรียกด้วย `asset()` ไม่ต้องมีตารางฐานข้อมูลใหม่สำหรับทั้งสี่หน้านี้ ดูวิธีดูแลและบันทึกการพัฒนาใน [operation.md](operation.md#การดูแลหน้าเกี่ยวกับมหาวิทยาลัย)
 
 ## แผนที่ไฟล์
 

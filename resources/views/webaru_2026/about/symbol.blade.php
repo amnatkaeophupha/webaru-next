@@ -50,31 +50,6 @@
             background: #fff;
         }
 
-        .aru-symbol .symbol-breadcrumb {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: .65rem;
-            min-height: 3rem;
-            padding-block: .85rem;
-            font-size: .875rem;
-            color: #5b6470;
-        }
-
-        .aru-symbol .symbol-breadcrumb a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .aru-symbol .symbol-breadcrumb a:hover,
-        .aru-symbol .symbol-breadcrumb [aria-current] {
-            color: var(--symbol-red);
-        }
-
-        .aru-symbol .symbol-breadcrumb [aria-current] {
-            font-weight: 700;
-        }
-
         .aru-symbol .symbol-hero {
             position: relative;
             isolation: isolate;
@@ -308,11 +283,6 @@
         }
 
         @media (max-width: 620px) {
-            .aru-symbol .symbol-breadcrumb {
-                font-size: .8rem;
-                gap: .45rem;
-            }
-
             .aru-symbol .symbol-hero {
                 background-size: cover;
                 background-position: center bottom;
@@ -365,15 +335,9 @@
 
 @section('content')
     <div class="aru-symbol">
-        <nav class="webaru-container symbol-breadcrumb" aria-label="เส้นทางการนำทาง">
-            <a href="{{ route('2026.home') }}">หน้าแรก</a>
-            <span aria-hidden="true">/</span>
-            <span>เกี่ยวกับมหาวิทยาลัย</span>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">สัญลักษณ์ของมหาวิทยาลัย</span>
-        </nav>
-
         <section class="symbol-hero" aria-labelledby="symbol-title">
+            <x-webaru.about-breadcrumb title="สัญลักษณ์ของมหาวิทยาลัย" />
+
             <div class="webaru-container symbol-hero-inner">
                 <div class="symbol-hero-copy">
                     <p class="symbol-eyebrow" lang="en">CORPORATE IDENTITY</p>

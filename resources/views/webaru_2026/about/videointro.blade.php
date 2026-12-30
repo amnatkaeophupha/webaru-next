@@ -18,11 +18,14 @@
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            padding: clamp(30px, 3.4vw, 52px) 0 38px;
+            padding-bottom: 38px;
             background: #e9f9f4 url('{{ asset('images/webaru_2026/about/videointro-bg.png') }}') left top / 100% 100% no-repeat;
         }
 
-        .aru-videointro .video-content {
+        .aru-videointro .video-hero > .aru-about-trail { margin-bottom: 0; }
+
+            .aru-videointro .video-content {
+                padding-top: .75rem;
             position: relative;
             z-index: 2;
             text-align: center;
@@ -220,23 +223,9 @@
 
 @section('content')
     <div class="aru-videointro" id="home">
-        <nav aria-label="เส้นทางการนำทาง" class="border-b border-aru-border/60 bg-white">
-            <ol class="webaru-container flex min-h-12 flex-wrap items-center py-2 text-xs sm:text-sm lg:max-[1100px]:px-3"
-                style="column-gap: 10px; row-gap: 4px;">
-                <li><a href="{{ route('2026.home') }}"
-                        class="inline-flex items-center gap-2 text-aru-primary hover:underline focus-visible:outline-aru-primary">
-                        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9" />
-                        </svg>หน้าแรก</a></li>
-                <li aria-hidden="true" style="color: #9ca3af;">/</li>
-                <li>เกี่ยวกับมหาวิทยาลัย</li>
-                <li aria-hidden="true" style="color: #9ca3af;">/</li>
-                <li aria-current="page" class="font-semibold text-aru-primary">วีดิทัศน์แนะนำมหาวิทยาลัย</li>
-            </ol>
-        </nav>
-
         <section class="video-hero" aria-labelledby="video-title">
+            <x-webaru.about-breadcrumb title="วีดิทัศน์แนะนำมหาวิทยาลัย" />
+
             <img class="video-wave" src="{{ asset('images/webaru_2026/about/history/history-wave.svg') }}" alt=""
                 aria-hidden="true">
             <img class="video-fish" src="{{ asset('images/webaru_2026/about/aru-fish-gold.png') }}" alt=""

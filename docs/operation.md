@@ -56,6 +56,7 @@
 | ประวัติมหาวิทยาลัย | [history.blade.php](../resources/views/webaru_2026/about/history.blade.php) | เนื้อหาประวัติ ภาพอดีตและปัจจุบัน ลำดับเหตุการณ์ และปุ่มอ่านประวัติฉบับเต็ม ตรวจสอบ Breadcrumb ให้ตรงกรอบ Header |
 | วีดิทัศน์แนะนำมหาวิทยาลัย | [videointro.blade.php](../resources/views/webaru_2026/about/videointro.blade.php) | ใช้ YouTube iframe (วิดีโอ ID `2qlrjaGQqyY`) ตรวจสอบการเล่นวิดีโอและการแสดงผลเมื่อเปลี่ยนขนาดหน้าจอ |
 | สัญลักษณ์ของมหาวิทยาลัย | [symbol.blade.php](../resources/views/webaru_2026/about/symbol.blade.php) | แก้รายการดาวน์โหลดใน `$symbolItems` และภาพใน [public/images/webaru_2026/about/symbol/](../public/images/webaru_2026/about/symbol/) |
+| ปรัชญา พันธกิจ วิสัยทัศน์ | [strategic.blade.php](../resources/views/webaru_2026/about/strategic.blade.php) | เนื้อหาและค่านิยม DCIDE สองภาษา ใช้ภาพใน `public/images/webaru_2026/about/strategic/` |
 
 ### ดาวน์โหลดชุดอัตลักษณ์มหาวิทยาลัย
 
@@ -84,3 +85,10 @@
 **ผลตรวจสอบ:** เปิด `http://localhost:8000/2026/about/symbol` บน Chrome ที่หน้าจอ 1920px และซูม 100%/80% หลังปรับพื้นหลังและเส้นทอง พบว่าพื้นหลังเต็มจอและกราฟิกไม่ทับหัวข้อ; ตรวจขนาดหัวข้อใหม่ที่ซูม 100% แล้ว ส่วนมือถือจริงและการดาวน์โหลดทุกไฟล์ยังต้องตรวจเพิ่มเติมก่อนเผยแพร่ ไม่ได้รันชุดทดสอบอัตโนมัติซ้ำสำหรับการปรับภาพล่าสุด
 
 **ขอบเขต:** งานปรับภาพล่าสุดไม่เปลี่ยนฐานข้อมูล เส้นทาง หรือรายการดาวน์โหลด และไม่มีการแก้ไขหน้าอื่นนอกขอบเขตที่ได้รับอนุญาต
+
+## บันทึกการพัฒนา — 30 ธันวาคม 2569 (2026-12-30)
+
+- เพิ่มหน้า `/2026/about/strategic` แบบ Modern Red & Gold และเชื่อมเมนูเกี่ยวกับมหาวิทยาลัยผ่าน named route โดยไม่ใช้ฐานข้อมูล
+- ใช้ภาพที่เตรียมไว้ `strategic-hero-bg.svg` และ `strategic-hero-people.png`; แยกข้อความเป็น HTML และแสดงผลแบบ Responsive
+- นำเสนอข้อมูลจากเว็บเดิม การ์ดพันธกิจ ค่านิยม DCIDE ภาษาไทยและอังกฤษ และรายละเอียดพันธกิจตามกฎหมายแบบเปิด–ปิด
+- ตรวจ Chrome บนจอ 1920px และหน้าต่างแคบ; Pint ผ่าน, WebaruPageTest ผ่าน 15 รายการ (214 assertions)

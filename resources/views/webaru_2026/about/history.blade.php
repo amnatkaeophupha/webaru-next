@@ -15,6 +15,10 @@
                 background: white;
             }
 
+            @media (min-width: 768px) and (max-width: 1440px) {
+                .aru-history .history-hero > .aru-about-trail { margin-bottom: -16px; }
+            }
+
             .aru-history .history-hero {
                 position: relative;
                 isolation: isolate;
@@ -678,24 +682,10 @@
     @endphp
 
     <div class="aru-history" id="home">
-        <nav aria-label="เส้นทางการนำทาง" class="border-b border-aru-border/60 bg-white">
-            <ol class="webaru-container flex min-h-12 flex-wrap items-center py-2 text-xs sm:text-sm lg:max-[1100px]:px-3"
-                style="column-gap: 10px; row-gap: 4px;">
-                <li><a href="{{ route('2026.home') }}"
-                        class="inline-flex items-center gap-2 text-aru-primary hover:underline focus-visible:outline-aru-primary"><svg
-                            aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9" />
-                        </svg>หน้าแรก</a></li>
-                <li aria-hidden="true" style="color: #9ca3af;">/</li>
-                <li>เกี่ยวกับมหาวิทยาลัย</li>
-                <li aria-hidden="true" style="color: #9ca3af;">/</li>
-                <li aria-current="page" class="font-semibold text-aru-primary">ประวัติมหาวิทยาลัย</li>
-            </ol>
-        </nav>
-
         {{-- Hero banner --}}
         <section aria-labelledby="history-title" class="history-hero">
+            <x-webaru.about-breadcrumb title="ประวัติมหาวิทยาลัย" />
+
             <div class="webaru-container lg:max-[1100px]:px-3">
                 <div class="history-hero-inner">
                     <div class="history-copy">

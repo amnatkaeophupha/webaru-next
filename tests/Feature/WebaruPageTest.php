@@ -165,7 +165,7 @@ test('WebARU navigation preserves the three menu levels and external links', fun
     expect($menu->firstElementChild->childElementCount)->toBe(7)
         ->and($menu->querySelector('a[aria-current="page"]')->getAttribute('href'))->toBe(route('2026.home'))
         ->and($menu->querySelectorAll('a')->length)->toBe(61)
-        ->and($menu->querySelectorAll('a[target="_blank"][rel="noopener noreferrer"]')->length)->toBe(58)
+        ->and($menu->querySelectorAll('a[target="_blank"][rel="noopener noreferrer"]')->length)->toBe(56)
         ->and(trim($menu->querySelector('ul ul ul a[href="https://www.aru.ac.th/edu"]')->textContent))->toBe('คณะครุศาสตร์');
 
     foreach ($menu->querySelectorAll('button[aria-controls]') as $button) {
@@ -197,3 +197,41 @@ test('university video page displays its title and embedded video', function () 
         ->assertSee('มหาวิทยาลัยราชภัฏพระนครศรีอยุธยา')
         ->assertSee('https://www.youtube.com/embed/2qlrjaGQqyY', false);
 });
+
+test('university strategic page displays all identity sections and opens in the same tab', function () {
+    $url = route('2026.about.strategic');
+    $response = $this->get($url)->assertSuccessful()
+        ->assertSee('ปรัชญา พันธกิจ วิสัยทัศน์')
+        ->assertSee('Digital and Smart University')
+        ->assertSee('LOCAL WISDOM')
+        ->assertSee('strategic-hero-people.png');
+
+    $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR, 'UTF-8');
+    $link = $document->querySelector('#mobile-navigation a[aria-current="page"]');
+
+    expect($link->getAttribute('href'))->toBe($url)
+        ->and($link->hasAttribute('target'))->toBeFalse()
+        ->and($document->querySelectorAll('.st-mission-card')->length)->toBe(5)
+        ->and($document->querySelectorAll('.st-value')->length)->toBe(5)
+        ->and($document->querySelectorAll('.st-laws-body li')->length)->toBe(8)
+        ->and($document->querySelectorAll('.aru-strategic details')->length)->toBe(0)
+        ->and($document->querySelectorAll('.st-mission-card p')->length)->toBe(5)
+        ->and($document->querySelectorAll('.st-culture-item p')->length)->toBe(4);
+});
+
+it('renders the shared breadcrumb inside each about hero', function (string $slug, string $title) {
+    $response = $this->get(route('2026.about.'.$slug))->assertSuccessful();
+    $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+    $trail = $document->querySelector('section[class$="-hero"] > nav.aru-about-trail');
+
+    expect($document->querySelectorAll('nav.aru-about-trail')->length)->toBe(1)
+        ->and($trail->querySelector('a')->getAttribute('href'))->toBe(route('2026.home'))
+        ->and($trail->querySelector('a svg'))->not->toBeNull()
+        ->and($trail->querySelectorAll('li')->length)->toBe(3)
+        ->and(trim($trail->querySelector('[aria-current="page"]')->textContent))->toBe('›'.$title);
+})->with([
+    ['history', 'ประวัติมหาวิทยาลัย'],
+    ['videointro', 'วีดิทัศน์แนะนำมหาวิทยาลัย'],
+    ['symbol', 'สัญลักษณ์ของมหาวิทยาลัย'],
+    ['strategic', 'ปรัชญา พันธกิจ วิสัยทัศน์'],
+]);
