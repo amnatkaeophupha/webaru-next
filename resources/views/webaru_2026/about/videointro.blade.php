@@ -22,10 +22,12 @@
             background: #e9f9f4 url('{{ asset('images/webaru_2026/about/videointro-bg.png') }}') left top / 100% 100% no-repeat;
         }
 
-        .aru-videointro .video-hero > .aru-about-trail { margin-bottom: 0; }
+        .aru-videointro .video-hero>.aru-about-trail {
+            margin-bottom: 0;
+        }
 
-            .aru-videointro .video-content {
-                padding-top: .75rem;
+        .aru-videointro .video-content {
+            padding-top: .75rem;
             position: relative;
             z-index: 2;
             text-align: center;
@@ -223,8 +225,8 @@
 
 @section('content')
     <div class="aru-videointro" id="home">
+        <x-webaru.about-breadcrumb title="วีดิทัศน์แนะนำมหาวิทยาลัย" />
         <section class="video-hero" aria-labelledby="video-title">
-            <x-webaru.about-breadcrumb title="วีดิทัศน์แนะนำมหาวิทยาลัย" />
 
             <img class="video-wave" src="{{ asset('images/webaru_2026/about/history/history-wave.svg') }}" alt=""
                 aria-hidden="true">

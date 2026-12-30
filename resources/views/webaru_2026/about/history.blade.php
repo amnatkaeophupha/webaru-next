@@ -16,7 +16,9 @@
             }
 
             @media (min-width: 768px) and (max-width: 1440px) {
-                .aru-history .history-hero > .aru-about-trail { margin-bottom: -16px; }
+                .aru-history .history-hero>.aru-about-trail {
+                    margin-bottom: -16px;
+                }
             }
 
             .aru-history .history-hero {
@@ -64,20 +66,16 @@
                 }
 
                 .aru-history .history-hero .history-kicker {
-                    font-size: clamp(13px, 1.4vw, 18px);
-                }
-
-                .aru-history .history-hero h1 {
-                    font-size: clamp(31px, 4.7vw, 62px);
+                    font-size: clamp(.76rem, 1vw, .9rem);
                 }
 
                 .aru-history .history-hero .history-subtitle {
-                    font-size: clamp(16px, 2.15vw, 27px);
+                    font-size: clamp(1rem, 1.5vw, 1.35rem);
                     line-height: 1.35;
                 }
 
                 .aru-history .history-hero .history-founded {
-                    font-size: clamp(14px, 1.8vw, 21px);
+                    font-size: clamp(.88rem, 1.1vw, 1rem);
                 }
 
                 .aru-history .history-hero .history-wave {
@@ -140,13 +138,13 @@
             .aru-history h1 {
                 margin: 15px 0 10px;
                 color: var(--history-red);
-                font-size: clamp(2rem, 3.6vw, 3.35rem);
+                font-size: clamp(1.5rem, 2.8vw, 2.5rem);
                 font-weight: 800;
                 line-height: 1.25;
             }
 
             .aru-history .history-subtitle {
-                font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+                font-size: clamp(1rem, 1.5vw, 1.35rem);
                 font-weight: 550;
                 line-height: 1.65;
             }
@@ -594,7 +592,7 @@
                     width: min(100%, 320px);
                 }
 
-                .aru-history .history-details > summary {
+                .aru-history .history-details>summary {
                     width: min(100%, 320px);
                 }
 
@@ -683,8 +681,8 @@
 
     <div class="aru-history" id="home">
         {{-- Hero banner --}}
+        <x-webaru.about-breadcrumb title="ประวัติมหาวิทยาลัย" />
         <section aria-labelledby="history-title" class="history-hero">
-            <x-webaru.about-breadcrumb title="ประวัติมหาวิทยาลัย" />
 
             <div class="webaru-container lg:max-[1100px]:px-3">
                 <div class="history-hero-inner">
@@ -737,8 +735,8 @@
                     <span class="history-label-open">ย่อประวัติ <span aria-hidden="true">↑</span></span>
                 </summary>
                 <div id="history-full" x-ref="full" class="history-full">
-                    <img src="{{ asset($fishPath) }}" class="history-full-fish" width="1619" height="971"
-                        alt="" aria-hidden="true">
+                    <img src="{{ asset($fishPath) }}" class="history-full-fish" width="1619" height="971" alt=""
+                        aria-hidden="true">
                     <h2 class="history-section-title">ประวัติมหาวิทยาลัยฉบับเต็ม</h2>
                     <ol class="history-timeline">
                         @foreach ($milestones as $milestone)

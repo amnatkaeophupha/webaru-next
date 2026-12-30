@@ -24,8 +24,7 @@ return [
 
         [
             'label' => 'แผนผังมหาวิทยาลัย',
-            'url' => 'https://www.aru.ac.th/index.php/home/map',
-            'new_tab' => true,
+            'route' => '2026.about.map',
         ],
 
         [
@@ -54,8 +53,7 @@ return [
 
         [
             'label' => 'โครงสร้างการแบ่งส่วนราชการภายใน',
-            'url' => 'https://www.aru.ac.th/index.php/home/structure',
-            'new_tab' => true,
+            'route' => '2026.about.structure',
         ],
 
         [
@@ -66,8 +64,7 @@ return [
 
         [
             'label' => 'คณะผู้บริหาร',
-            'url' => 'https://www.aru.ac.th/index.php/home/executive/0',
-            'new_tab' => true,
+            'route' => '2026.about.executive',
         ],
 
         [

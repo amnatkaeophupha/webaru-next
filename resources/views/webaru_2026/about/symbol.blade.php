@@ -335,8 +335,8 @@
 
 @section('content')
     <div class="aru-symbol">
+        <x-webaru.about-breadcrumb title="สัญลักษณ์ของมหาวิทยาลัย" />
         <section class="symbol-hero" aria-labelledby="symbol-title">
-            <x-webaru.about-breadcrumb title="สัญลักษณ์ของมหาวิทยาลัย" />
 
             <div class="webaru-container symbol-hero-inner">
                 <div class="symbol-hero-copy">

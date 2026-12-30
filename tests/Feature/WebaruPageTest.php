@@ -235,3 +235,15 @@ it('renders the shared breadcrumb inside each about hero', function (string $slu
     ['symbol', 'สัญลักษณ์ของมหาวิทยาลัย'],
     ['strategic', 'ปรัชญา พันธกิจ วิสัยทัศน์'],
 ]);
+
+test('history strategic and symbol headings share the same responsive font size', function () {
+    $history = $this->get(route('2026.about.history'))->assertSuccessful()->getContent();
+    $strategic = $this->get(route('2026.about.strategic'))->assertSuccessful()->getContent();
+    $symbol = $this->get(route('2026.about.symbol'))->assertSuccessful()->getContent();
+
+    expect($history)->toMatch('/\.aru-history h1\s*\{[^}]*font-size:\s*clamp\(1\.5rem,\s*2\.8vw,\s*2\.5rem\)/')
+        ->and($history)->not->toMatch('/\.aru-history \.history-hero h1\s*\{[^}]*font-size:/')
+        ->and($strategic)->toMatch('/\.aru-strategic h1\s*\{\s*font-size:\s*clamp\(1\.5rem,\s*2\.8vw,\s*2\.5rem\)/')
+        ->and($symbol)->toMatch('/\.aru-symbol h1\s*\{[^}]*font-size:\s*clamp\(1\.5rem,\s*2\.8vw,\s*2\.5rem\)/')
+        ->and(preg_match_all('/\.aru-strategic h1\s*\{[^}]*font-size:/', $strategic))->toBe(1);
+});
